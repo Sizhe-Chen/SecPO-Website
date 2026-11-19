@@ -1,9 +1,9 @@
 # SecPO: Principled Adversarial Training for Prompt Injection Security
 
-Research project website: https://sizhe-chen.github.io/SecPO-Website/
+The [project website](https://sizhe-chen.github.io/SecPO-Website/) accompanies [arXiv:2610.41998v1](https://arxiv.org/abs/2610.41998v1), submitted October 30, 2026.
 
-Static HTML, CSS, and JavaScript. GitHub Pages serves the root of the `main` branch. No build step or package installation is required.
+GitHub Pages serves the root of `main`. The site uses static HTML, CSS and JavaScript. To preview it locally, run `python -m http.server` from the repository root.
 
-Design follows the StruQ and SecAlign project pages. The website template is CC BY-SA 4.0; paper figures, model weights, datasets, and source code retain their respective licenses.
+The three-chapter overview uses original artwork. Its typography, printed illustration and chapter transitions take visual cues from [Anthropic’s IPO roadshow](https://ipo.anthropic.com/us/). The source of the research figures, evaluation protocols and benchmark results is the SecPO paper. `assets/agentdojo-frontier.png` reproduces the plot from Figure 1 and `assets/SecPO_paper.pdf` mirrors the versioned arXiv PDF.
 
-Figures and results follow the user-supplied SecPO_paper.pdf, preserved unchanged in assets/SecPO_paper.pdf. No conference venue or arXiv identifier is claimed.
+The website template is adapted from the StruQ and SecAlign project pages under CC BY-SA 4.0. The paper and its figures are licensed under CC BY 4.0. Models, datasets and code carry their respective release terms.

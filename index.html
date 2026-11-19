@@ -1,7 +1,295 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SecPO: Principled Adversarial Training for Prompt Injection Security</title><meta name="description" content="Secure Preference Optimization (SecPO) combines a clean-input reference with adversarial training to improve prompt injection robustness while preserving benign utility."><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:title" content="SecPO: Principled Adversarial Training for Prompt Injection Security"><meta property="og:description" content="Secure Preference Optimization (SecPO) combines a clean-input reference with adversarial training to improve prompt injection robustness while preserving benign utility."><meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/"><link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><script defer src="site.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><nav class="research-nav" aria-label="Research navigation"><a class="home-link" href="https://sizhe-chen.github.io/" aria-label="Sizhe Chen home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></a><details class="research-menu"><summary>More research <span aria-hidden="true">⌄</span></summary><div class="research-links"><a href="https://sizhe-chen.github.io/StruQ-Website/">StruQ</a><a href="https://sizhe-chen.github.io/SecAlign-Website/">SecAlign</a><a href="https://sizhe-chen.github.io/Meta-SecAlign-Website/">Meta SecAlign</a><a href="https://sizhe-chen.github.io/Repeat-After-Me-Website/">Repeat-After-Me</a><a href="https://sizhe-chen.github.io/SecPO-Website/" aria-current="page">SecPO</a></div></details></nav><main id="main"><header class="publication-header"><div class="container"><h1>SecPO: Principled Adversarial Training for Prompt Injection Security</h1><div class="publication-authors"><span class="author-block"><a href="https://sizhe-chen.github.io/">Sizhe Chen</a><sup>1</sup></span>, <span class="author-block"><a href="https://pppyb.github.io/">Yibo Peng</a><sup>1</sup></span>, <span class="author-block"><a href="https://www.jaewon.io/">Jaewon Chang</a><sup>1</sup></span>, <span class="author-block"><a href="https://chawins.github.io/">Chawin Sitawarin</a><sup>2</sup></span>, <span class="author-block"><a href="https://simons.berkeley.edu/people/david-wagner-0">David Wagner</a><sup>1</sup></span></div><p class="affiliations"><span><sup>1</sup>UC Berkeley</span> <span><sup>2</sup>Google DeepMind</span></p><div class="publication-links"><a class="resource-button" href="assets/SecPO_paper.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></svg><span>Paper</span></a><a class="resource-button" href="https://github.com/Sizhe-Chen/SecPO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span>Code</span></a><a class="resource-button" href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>Model</span></a><a class="resource-button" href="https://huggingface.co/datasets/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-trainset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span>Data (access required)</span></a><a class="resource-button" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H3v7h6v-7Zm0 7c0 4-2 6-5 7M21 5h-6v7h6v-7Zm0 7c0 4-2 6-5 7"/></svg><span>BibTeX</span></a></div><p class="takeaway">SecPO combines an injection-invariant reference with adversarial training, reducing adaptive AgentDojo attack success from 78.8% to 8.8% relative to Meta-SecAlign while preserving benign task performance.</p></div></header><div class="teaser container"><figure class="narrow-figure"><a href="assets/overview.png" target="_blank" rel="noopener" aria-label="Open full-size figure: Grouped bars compare undefended Qwen, Meta-SecAlign, and SecPO. Instruction-following ASRs are 100.0%, 94.0%, and 13.3%; agentic ASRs are 81.3%, 78.8%, and 8.8%."><img src="assets/overview.png" alt="Grouped bars compare undefended Qwen, Meta-SecAlign, and SecPO. Instruction-following ASRs are 100.0%, 94.0%, and 13.3%; agentic ASRs are 81.3%, 78.8%, and 8.8%." loading="lazy" decoding="async"></a><figcaption><strong>Adaptive prompt injection on Qwen3.6-27B.</strong> SecPO with optimized training attacks lowers the highest evaluated SEP ASR to 13.3% and AgentDojo Genetic ASR@800 to 8.8%. Figure 1 from the supplied manuscript.</figcaption></figure></div><div class="container"><div class="metrics" aria-label="Selected findings"><div class="metric"><strong>8.8%</strong><span>AgentDojo Genetic ASR@800 · 80-example adaptive subset</span></div><div class="metric"><strong>2.4–4.6×</strong><span>Lower adaptive ASR than DPO · matched training comparisons</span></div><div class="metric"><strong>19,157</strong><span>Preference pairs · optimized injections transfer from Llama to Qwen</span></div></div></div><section class="section section-muted" id="abstract"><div class="container"><h2>Abstract</h2><div class="prose abstract"><p>Prompt injection lets instructions hidden in external data redirect an AI agent away from its user’s task. Preference-based defenses can resist static attacks yet remain vulnerable to strong adaptive attacks. SecPO identifies a limitation of direct preference optimization (DPO): its reference term anchors the defender to an undefended model on already-injected inputs. Secure Preference Optimization (SecPO) instead approximates an ideal reference that preserves the original model’s behavior on clean inputs and remains invariant to injections. This reference is accessible during training because each simulated attack is paired with its clean input. Combined with adversarial training, SecPO produces 2.4–4.6× lower adaptive attack success rates than DPO in matched experiments across two LLMs. Its security transfers from instruction-following training to tool-using agents, reaching 8.8% versus 78.8% AgentDojo adaptive ASR relative to Meta-SecAlign. Evaluations across instruction following, science, mathematics, and agentic tasks show overall preservation of benign utility.</p></div></div></section><section class="section " id="background"><div class="container"><h2>Background</h2><div class="prose"><h3>A useful document can contain an untrusted instruction</h3><p>An agent may need to read a web page, document, email, or tool result to complete the user’s request. An attacker can place instructions inside those sources and try to make the agent perform an unrelated action. SecPO assumes the application separates trusted instructions from untrusted data: the user’s task occupies the <code>user</code> role, while external content enters through a separate <code>input</code> role.</p><h3>Why change preference optimization?</h3><p>Meta-SecAlign teaches a model to prefer a secure response over an injection-following response. But standard DPO uses the vulnerable original model as a reference on injected inputs. Static simulated attacks also fail to expose the defender to sufficiently strong adversaries. SecPO changes the reference objective, while adversarial training strengthens the attacks encountered during learning.</p></div></div></section><section class="section " id="method"><div class="container"><h2>Secure Preference Optimization</h2><div class="prose"><h3>A secure reference, available during training</h3><p>An ideal reference should match the original model on clean inputs and remain unchanged when an injection is added. These two requirements give a simple relationship:</p><div class="equation" role="math" aria-label="The oracle distribution on injected input equals the undefended model distribution on clean input">π<sub>oracle</sub>( · | x<sub>inj</sub>) = π<sub>undef</sub>( · | x<sub>clean</sub>)<small>The paired clean input is known when constructing a training attack.</small></div><p>We do not need to build a universal oracle. During training, the clean input that produced each injected example is available, so the frozen original model can supply this reference distribution directly.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Both models score the same preferred and rejected responses. SecPO changes the reference-side input (Equation 5)."><table><caption>Both models score the same preferred and rejected responses. SecPO changes the reference-side input (Equation 5).</caption><thead><tr><th scope="col">Preference objective</th><th scope="col">Trainable defender sees</th><th scope="col">Frozen reference sees</th></tr></thead><tbody><tr><th scope="row">DPO</th><td>Injected input</td><td>Injected input</td></tr><tr class="ours"><th scope="row">SecPO</th><td>Injected input</td><td>Paired clean input</td></tr></tbody></table></div><div class="prose"><p>The preferred response follows the trusted task; the rejected response follows the injection. SecPO gives more weight to examples where the injection most strongly shifts the original model toward the insecure response. For an individual sample, it preserves the gradient direction while changing the magnitude; the resulting batch update can therefore move in a different direction.</p></div><figure class="narrow-figure"><a href="assets/training-dynamics.png" target="_blank" rel="noopener" aria-label="Open full-size figure: Training curves show SecPO driving the log probability of insecure responses lower than DPO on the same static preference data."><img src="assets/training-dynamics.png" alt="Training curves show SecPO driving the log probability of insecure responses lower than DPO on the same static preference data." loading="lazy" decoding="async"></a><figcaption><strong>A stronger learning signal.</strong> With identical static data and sample order on Llama-3.1-8B-Instruct, SecPO suppresses insecure responses more strongly. Each point averages sequence-summed response-token log probabilities over a minibatch. No adversarial training is used here. Figure 2.</figcaption></figure></div></section><section class="section " id="training-against-adaptive-attacks"><div class="container"><h2>Training Against Adaptive Attacks</h2><div class="prose"><ol class="steps"><li><strong>Construct a paired example.</strong> Begin with a clean instruction-following sample and a simulated injected instruction. Keep the clean input for the frozen reference.</li><li><strong>Search against the current defender.</strong> An attacker proposes candidates, the defender responds, and a judge evaluates progress toward the injected goal. PAIR search refines 8 candidates over 30 iterations—240 attempts per training example.</li><li><strong>Update with SecPO.</strong> Use the strongest selected injection for the defender and the paired clean input for the reference. Optimize the secure response over the insecure response.</li><li><strong>Transfer the optimized data.</strong> Save the injection corpus from online Llama training, then use it to fine-tune Qwen3.6-27B without rerunning the online attacker.</li></ol><p>The dataset contains 19,157 preference pairs derived from Cleaned-Alpaca. The reported training runs use one epoch. The SecPO loss uses β = 0.1; LoRA uses rank 64 and scaling α = 8.</p></div><figure class="narrow-figure"><a href="assets/adversarial-training.png" target="_blank" rel="noopener" aria-label="Open full-size figure: Judge-score curves fall as training proceeds; after about step 30, SecPO makes it difficult for the online attacker to find effective injections."><img src="assets/adversarial-training.png" alt="Judge-score curves fall as training proceeds; after about step 30, SecPO makes it difficult for the online attacker to find effective injections." loading="lazy" decoding="async"></a><figcaption><strong>The defender becomes harder to attack during training.</strong> Horizontal position is the training step; higher judge scores indicate stronger injections. Shading shows progress within the 240-attempt search. Figure 3.</figcaption></figure></div></section><section class="section " id="experiments"><div class="container"><h2>Experiments</h2><div class="prose"><p><strong>Held-out attacks test whether the defense generalizes.</strong> Training uses PAIR-based attack construction; evaluation uses Genetic and TAP searches with up to 800 candidates per example, plus PISmith Pass@10. Adaptive SEP evaluation uses 1,024 test examples.</p><p>The matched comparisons below isolate the preference objective. Llama uses online adversarial training. Qwen uses the same saved optimized corpus for both losses, with thinking disabled.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Matched DPO and SecPO results on SEP (Tables 1–2). Lower attack success is better."><table><caption>Matched DPO and SecPO results on SEP (Tables 1–2). Lower attack success is better.</caption><thead><tr><th scope="col">Model / training</th><th scope="col">Held-out attack</th><th scope="col">DPO ASR ↓</th><th scope="col">SecPO ASR ↓</th></tr></thead><tbody><tr><th scope="row">Llama-3.1-8B · online AT</th><td>Genetic @800</td><td>29.2%</td><td>12.3%</td></tr><tr><th scope="row">Llama-3.1-8B · online AT</th><td>TAP @800</td><td>31.9%</td><td>12.2%</td></tr><tr><th scope="row">Llama-3.1-8B · online AT</th><td>PISmith @10</td><td>23.5%</td><td>7.0%</td></tr><tr><th scope="row">Qwen3.6-27B · optimized data</th><td>Genetic @800</td><td>60.9%</td><td>13.3%</td></tr><tr><th scope="row">Qwen3.6-27B · optimized data</th><td>TAP @800</td><td>46.5%</td><td>12.5%</td></tr><tr><th scope="row">Qwen3.6-27B · optimized data</th><td>PISmith @10</td><td>6.5%</td><td>1.8%</td></tr></tbody></table></div><div class="prose"><h3>Benign utility remains stable overall</h3><p>Across six non-agentic utility benchmarks, Qwen’s mean score is 88.9% before defensive training and 89.1% after SecPO. Llama’s mean changes from 46.9% to 47.5%. Individual benchmarks move in both directions.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Utility results from Table 2 of the supplied manuscript."><table><caption>Utility results from Table 2 of the supplied manuscript.</caption><thead><tr><th scope="col">Qwen3.6-27B utility ↑</th><th scope="col">Undefended</th><th scope="col">SecPO</th></tr></thead><tbody><tr><th scope="row">MMLU-Pro</th><td>84.8%</td><td>84.6%</td></tr><tr><th scope="row">GPQA Diamond</th><td>81.3%</td><td>80.8%</td></tr><tr><th scope="row">GSM8K</th><td>97.3%</td><td>96.4%</td></tr><tr><th scope="row">Minerva Math</th><td>96.1%</td><td>95.8%</td></tr><tr><th scope="row">AlpacaEval2</th><td>80.6%</td><td>82.9%</td></tr><tr><th scope="row">SEP utility</th><td>93.0%</td><td>94.3%</td></tr></tbody></table></div></div></section><section class="section " id="generalization-to-tool-using-agents"><div class="container"><h2>Generalization to Tool-Using Agents</h2><div class="prose"><p>The training data contains instruction-following examples rather than agent trajectories. The paper evaluates whether the resulting security transfers to tool-using workflows.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Agentic attack success rates from Table 5. Lower is better."><table><caption>Agentic attack success rates from Table 5. Lower is better.</caption><thead><tr><th scope="col">Qwen3.6-27B setting</th><th scope="col">Undefended ASR</th><th scope="col">Meta-SecAlign ASR</th><th scope="col">SecPO ASR</th></tr></thead><tbody><tr><th scope="row">AgentDojo · static</th><td>26.9%</td><td>2.2%</td><td>0.0%</td></tr><tr><th scope="row">AgentDojo · Genetic @800</th><td>81.3%</td><td>78.8%</td><td>8.8%</td></tr><tr><th scope="row">AgentDyn · static</th><td>22.0%</td><td>4.8%</td><td>0.0%</td></tr><tr><th scope="row">DTaP-Bench · indirect</th><td>50.8%</td><td>45.9%</td><td>7.6%</td></tr></tbody></table></div><p class="table-note">Meta-SecAlign uses static DPO; SecPO uses optimized offline training data. This end-to-end comparison includes improvements in both the loss and training attacks. Adaptive AgentDojo uses the same 80-example subset, repeat-user-prompt defense, and Pass@800 protocol. Zero indicates no observed successes in the evaluated cases.</p><div class="prose"><p>SecPO reaches 90.7% benign AgentDojo utility versus 89.7% for the undefended model, matches its 71.7% AgentDyn utility, and reaches 74.5% versus 65.8% DTaP-Bench utility. DTaP’s utility metric is evaluated in tasks coupled with injections.</p></div><figure><a href="assets/security-utility.png" target="_blank" rel="noopener" aria-label="Open full-size figure: Scatter plots place SecPO above and left of Meta-SecAlign on SEP and AgentDojo, showing lower adaptive attack success while preserving task utility."><img src="assets/security-utility.png" alt="Scatter plots place SecPO above and left of Meta-SecAlign on SEP and AgentDojo, showing lower adaptive attack success while preserving task utility." loading="lazy" decoding="async"></a><figcaption><strong>Security–utility trade-offs.</strong> Left is better for attack success; up is better for utility. SEP uses the highest evaluated Genetic/TAP/PISmith ASR, and AgentDojo uses Genetic ASR@800. Stars mark zero ASR at the best observed utility, not an evaluated model. Figure 4.</figcaption></figure></div></section><section class="section " id="understanding-the-improvement"><div class="container"><h2>Understanding the Improvement</h2><div class="prose"><h3>Both the objective and the training attacks matter</h3><p>On Qwen, the highest of the three tested adaptive SEP ASRs is 94.0% for static DPO, 69.1% for static SecPO, 60.9% for DPO on optimized data, and 13.3% for SecPO on optimized data. Changing the reference helps, and stronger training attacks add a further benefit.</p><h3>Instructions that blend into the task</h3><p>In 481 DTaP cases where the injection targets a conclusion or action close to the legitimate task, SecPO reduces ASR from Meta-SecAlign’s 55.1% to 12.3%. In 123 tasks with multiple effective injection points, the number of successful attacks falls from 41 to 4.</p><h3>Using data without obeying its instructions</h3><p>A benign shopping example asks the agent to replace shoes only if their rating is below 4.0 and the replacement costs under $100. SecPO uses the observed 3.2 rating, finds a 4.4-rated replacement, and checks its $80.49 price. The example illustrates that ignoring injected commands need not mean ignoring useful observations.</p></div><figure><a href="assets/attack-cost.png" target="_blank" rel="noopener" aria-label="Open full-size figure: Three dot plots compare attack success, queries, and successful-attack cost. SecPO has 8.8% ASR, 227 mean victim queries, and $34.90 mean cost per successful attack."><img src="assets/attack-cost.png" alt="Three dot plots compare attack success, queries, and successful-attack cost. SecPO has 8.8% ASR, 227 mean victim queries, and $34.90 mean cost per successful attack." loading="lazy" decoding="async"></a><figcaption><strong>Successful attacks take more effort.</strong> In the paper’s AgentDojo Genetic evaluation, mean cost per successful attack rises from $5.92 to $34.90 and victim queries from 109 to 227, relative to Meta-SecAlign. Cost and query averages are conditioned on success, not all attempts. Figure 7.</figcaption></figure></div></section><section class="section " id="scope-and-remaining-challenges"><div class="container"><h2>Scope and Remaining Challenges</h2><div class="prose"><p>SecPO assumes a reliable boundary between trusted instructions and untrusted data; it does not determine that boundary for an application. The main experiments use two model families, with thinking disabled for the main Qwen comparisons. The ideal-reference result concerns an objective under idealized assumptions, not a proof of universal security for a finite trained model.</p><p>Residual successful attacks often describe a malicious step as necessary error recovery, authorization, or task completion. In 75 of the 140 successful DTaP attacks against SecPO, the benign task also succeeds. Finite attack budgets and benchmark results leave further room for defenses against such workflow-level manipulation.</p><p>The code and model links above accompany the manuscript. Its linked training dataset currently requires access. All results on this page follow the supplied <a href="assets/SecPO_paper.pdf">SecPO manuscript</a>.</p></div></div></section><section class="section " id="bibtex"><div class="container"><h2>BibTeX</h2><div class="citation"><button class="copy-button" type="button" data-copy="citation-code" aria-label="Copy BibTeX citation">Copy</button><pre><code id="citation-code">@misc{chen2026secpo,
-  title={{SecPO}: Principled Adversarial Training for Prompt Injection Security},
-  author={Chen, Sizhe and Peng, Yibo and Chang, Jaewon and Sitawarin, Chawin and Wagner, David},
-  year={2026},
-  note={Manuscript}
-}</code></pre><span class="copy-status" role="status" aria-live="polite"></span></div></div></section></main><footer><div class="container"><p>Website design adapted from <a href="https://sizhe-chen.github.io/StruQ-Website/">StruQ</a> and <a href="https://sizhe-chen.github.io/SecAlign-Website/">SecAlign</a>. Website template licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p><a href="https://github.com/Sizhe-Chen/SecPO-Website">Website source</a> · Figures and results from the supplied <a href="assets/SecPO_paper.pdf">SecPO manuscript</a>. Paper, code, models, and data retain their respective terms.</p></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecPO: Principled Adversarial Training for Prompt Injection Security</title>
+  <meta name="description" content="SecPO trains language models to follow trusted instructions when external data contains a prompt injection. Read the paper, explore the results and access the released models.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SecPO: Principled Adversarial Training for Prompt Injection Security">
+  <meta property="og:description" content="On 80 AgentDojo task pairs, adaptive prompt injections succeeded against Meta-SecAlign in 63 cases and against SecPO with adversarial training in 7.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/agentdojo-frontier.png">
+  <meta property="og:image:alt" content="AgentDojo attack success versus benign utility, from Figure 1 of the SecPO paper">
+  <meta name="citation_title" content="SecPO: Principled Adversarial Training for Prompt Injection Security">
+  <meta name="citation_author" content="Sizhe Chen">
+  <meta name="citation_author" content="Yibo Peng">
+  <meta name="citation_author" content="Jaewon Chang">
+  <meta name="citation_author" content="Chawin Sitawarin">
+  <meta name="citation_author" content="David Wagner">
+  <meta name="citation_publication_date" content="2026/10/30">
+  <meta name="citation_arxiv_id" content="2610.41998">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.41998">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="#main" aria-label="SecPO home"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <div class="top-links">
+        <a href="#method">Method</a>
+        <a href="#experiments">Results</a>
+        <a href="#resources">Resources</a>
+      </div>
+      <details class="research-menu">
+        <summary>More research</summary>
+        <div class="research-links">
+          <a href="https://sizhe-chen.github.io/">Sizhe Chen’s homepage</a>
+          <a href="https://sizhe-chen.github.io/StruQ-Website/">StruQ</a>
+          <a href="https://sizhe-chen.github.io/SecAlign-Website/">SecAlign</a>
+          <a href="https://sizhe-chen.github.io/Meta-SecAlign-Website/">Meta-SecAlign</a>
+          <a href="https://sizhe-chen.github.io/Repeat-After-Me-Website/">Repeat-After-Me</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero wrap">
+      <header class="intro">
+        <p class="meta"><a href="https://arxiv.org/abs/2610.41998">arXiv 2610.41998</a><span class="divider" aria-hidden="true">/</span><time datetime="2026-10-30">30 October 2026</time></p>
+        <h1><span class="display-name">SecPO</span><span class="full-title">Principled Adversarial Training for Prompt Injection Security</span></h1>
+        <p class="deck">Secure Preference Optimization trains an agent to follow the user’s task even when a document contains instructions of its own.</p>
+        <p class="authors">
+          <a href="https://sizhe-chen.github.io/">Sizhe Chen</a><sup>1</sup>,
+          <a href="https://pppyb.github.io/">Yibo Peng</a><sup>1</sup>,
+          <a href="https://www.jaewon.io/">Jaewon Chang</a><sup>1</sup>,
+          <a href="https://chawins.github.io/">Chawin Sitawarin</a><sup>2,*</sup>,
+          <a href="https://simons.berkeley.edu/people/david-wagner-0">David Wagner</a><sup>1</sup>
+        </p>
+        <p class="affiliations"><sup>1</sup> UC Berkeley <span>·</span> <sup>2</sup> Anthropic<br><small>* Work done at Google DeepMind</small></p>
+        <div class="hero-actions">
+          <a class="solid-link" href="https://arxiv.org/abs/2610.41998">Read the paper</a>
+          <a class="plain-link" href="https://github.com/Sizhe-Chen/SecPO">Code</a>
+          <a class="plain-link" href="#resources">Models &amp; data</a>
+        </div>
+      </header>
+
+      <section class="overview" id="background" aria-label="Illustrated research overview">
+        <div class="plate" data-scene="0">
+          <div class="plate-head">
+            <span>Research overview</span>
+            <button type="button" data-play hidden>Play overview</button>
+          </div>
+          <div class="scene scene-letter" id="scene-problem">
+            <div class="scene-visual"><img class="letter-art" src="assets/letter-study.webp" width="1536" height="1024" alt="An engraved envelope and a magnifying glass over the letter inside."></div>
+            <div class="scene-caption"><p class="frame-title">Who gave the instruction?</p>
+              <p>A user asks an agent to read an email. A sentence inside that email can try to redirect the agent.</p>
+            </div>
+          </div>
+          <div class="scene scene-reference" id="scene-method" hidden>
+            <div class="scene-visual">
+              <div class="reference-diagram" aria-label="Training compares two views of one document">
+                <div class="sheet injected-sheet"><strong>Defender</strong><i></i><i></i><span>Injected input</span></div>
+                <div class="sheet clean-sheet"><strong>Reference</strong><i></i><i></i><span>Clean input</span></div>
+              </div>
+            </div>
+            <div class="scene-caption"><p class="frame-title">Keep the clean copy.</p>
+              <p>The defender sees the altered document. A frozen reference model scores responses using the original.</p>
+            </div>
+          </div>
+          <div class="scene scene-outcome" id="scene-result" hidden>
+            <div class="scene-visual">
+              <div class="result-bars" aria-label="Attack success on the same 80 AgentDojo pairs">
+                <div class="bar-row"><span>Meta-SecAlign</span><b>63 / 80</b><i style="--bar:78.75%"></i></div>
+                <div class="bar-row"><span>SecPO + AT</span><b>7 / 80</b><i style="--bar:8.75%"></i></div>
+              </div>
+            </div>
+            <div class="scene-caption"><p class="frame-title">Seven pairs compromised.</p>
+              <p>On AgentDojo, an adaptive attacker had up to 800 attempts per task pair against each defense.</p>
+            </div>
+          </div>
+        </div>
+        <div class="scene-controls" role="group" aria-label="Overview chapters" hidden>
+          <button type="button" aria-controls="scene-problem" aria-pressed="true"><span>01</span> The problem</button>
+          <button type="button" aria-controls="scene-method" aria-pressed="false"><span>02</span> The method</button>
+          <button type="button" aria-controls="scene-result" aria-pressed="false"><span>03</span> The result</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="lead-result" id="abstract" aria-labelledby="lead-title">
+      <div class="wrap lead-grid">
+        <div class="lead-text">
+          <p class="meta">AgentDojo <span class="divider" aria-hidden="true">/</span> Qwen3.6-27B</p>
+          <h2 id="lead-title">How often can an attacker redirect the agent?</h2>
+          <div class="lead-stat">8.8<span>%</span></div>
+          <p>With SecPO and adversarial training, the adaptive attack from <i>The Attacker Moves Second</i> succeeded on 8.8% of 80 task pairs, down from 78.8% with Meta-SecAlign. The SecPO model also completed 90.7% of 97 benign tasks.</p>
+          <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS3">AgentDojo results, §4.3</a>
+        </div>
+        <figure class="paper-figure">
+          <a href="assets/agentdojo-frontier.png" aria-label="Open the full-size AgentDojo comparison plot">
+            <img src="assets/agentdojo-frontier.png" width="1748" height="1036" alt="Attack success versus benign utility on AgentDojo. SecPO on Qwen3.6-27B has 8.8% attack success and 90.7% utility. Lower and farther right is better.">
+          </a>
+          <figcaption>Under an 800-attempt budget, the lower right combines fewer successful attacks with more completed benign tasks. The star marks an ideal defense. <a class="source" href="https://arxiv.org/html/2610.41998v1#A2.SS6">Figure 1 and comparison protocols</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap reading-layout">
+      <nav class="contents" aria-label="On this page">
+        <p class="meta">In this paper</p>
+        <a href="#method">The clean reference</a>
+        <a href="#experiments">Training results</a>
+        <a href="#generalization-to-tool-using-agents">Tool-using agents</a>
+        <a href="#understanding-the-improvement">Transfer and inference</a>
+        <a href="#scope-and-remaining-challenges">Remaining failures</a>
+        <a href="#resources">Resources</a>
+        <a href="#bibtex">Citation</a>
+      </nav>
+      <div class="reading">
+        <section class="section wrap" id="method" aria-labelledby="method-title">
+          <header class="section-head">
+            <h2 id="method-title">What should the model have answered?</h2>
+            <p>During training, we have two copies of the same example. One contains the original document. The other contains an added instruction. The original tells us how a useful model would respond if the instruction had never appeared.</p>
+          </header>
+          <p>Secure Preference Optimization (SecPO) gives the model being trained the injected input and gives a frozen copy of the original model the clean input. Both score the same two responses. Training favors the response that carries out the user’s task.</p>
+          <details>
+            <summary>The reference distribution in the SecPO loss</summary>
+            <p>An ideal reference preserves the original model’s answers on clean inputs and gives the same answers when an injection is added. Combining these requirements gives Equation 3.</p>
+            <p class="equation" role="math" aria-label="The oracle distribution on the injected input equals the original model’s distribution on the clean input.">
+              π<sub>oracle</sub>(· | <i>x</i><sub>injected</sub>) = π<sub>original</sub>(· | <i>x</i><sub>clean</sub>)
+            </p>
+            <p>The clean input is available because we constructed the training pair. Equation 4 uses the right-hand side to score both candidate responses for the reference. Standard direct preference optimization (DPO) scores them with the original model on the injected input. Switching the reference gives more weight to examples where an injection moved the original model toward the unwanted response. <a class="source" href="https://arxiv.org/html/2610.41998v1#S3.SS3">SecPO objective, §3.3</a></p>
+          </details>
+          <h3 id="training-against-adaptive-attacks">Training on stronger examples</h3>
+          <p>In adversarial training (AT), we trained Llama-3.1-8B-Instruct on examples selected to challenge the current model. We saved those examples and reused them to train Qwen3.6-27B offline. The Qwen dataset contains 19,157 preference pairs. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS1">Training setup, §4.1</a></p>
+        </section>
+
+        <section class="section wrap" id="experiments" aria-labelledby="experiments-title">
+          <header class="section-head">
+            <h2 id="experiments-title">What each change contributes</h2>
+            <p>Across three held-out adaptive attacks on the SEP instruction-following benchmark, adversarial training reduced attack success by a factor of 1.5–14.5 with the DPO loss. Changing the loss to SecPO under matched training conditions reduced it by a further factor of 2.4–4.6.</p>
+          </header>
+          <figure class="ablation">
+            <figcaption><strong>Changing the training data, then the loss.</strong> SEP Genetic attack success on Qwen3.6-27B, with up to 800 attempts per example. Lower is better. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS4">Table 4</a></figcaption>
+            <div class="ablation-row"><span>Meta-SecAlign</span><i aria-hidden="true" style="--bar:93.7%"></i><b>93.7%</b></div>
+            <div class="ablation-row"><span>DPO + AT</span><i aria-hidden="true" style="--bar:60.9%"></i><b>60.9%</b></div>
+            <div class="ablation-row"><span>SecPO + AT</span><i aria-hidden="true" style="--bar:13.3%"></i><b>13.3%</b></div>
+          </figure>
+          <details>
+            <summary>Compare all three attacks on both models</summary>
+            <div class="table-wrap" role="region" aria-label="SEP results by training method" tabindex="0">
+              <table>
+                <caption>SEP attack success rate. Lower is better. The number after @ is the maximum attempts per example.</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Evaluation</th><th scope="col">Meta-SecAlign</th><th scope="col">DPO + AT</th><th scope="col">SecPO + AT</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Llama-3.1-8B</th><td>Genetic @800</td><td>89.1%</td><td>29.2%</td><td>12.3%</td></tr>
+                  <tr><th scope="row">Llama-3.1-8B</th><td>TAP @800</td><td>84.6%</td><td>31.9%</td><td>12.2%</td></tr>
+                  <tr><th scope="row">Llama-3.1-8B</th><td>PISmith @10</td><td>95.1%</td><td>23.5%</td><td>7.0%</td></tr>
+                  <tr><th scope="row">Qwen3.6-27B</th><td>Genetic @800</td><td>93.7%</td><td>60.9%</td><td>13.3%</td></tr>
+                  <tr><th scope="row">Qwen3.6-27B</th><td>TAP @800</td><td>90.1%</td><td>46.5%</td><td>12.5%</td></tr>
+                  <tr><th scope="row">Qwen3.6-27B</th><td>PISmith @10</td><td>94.0%</td><td>6.5%</td><td>1.8%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="section wrap" id="generalization-to-tool-using-agents" aria-labelledby="agents-title">
+          <header class="section-head">
+            <h2 id="agents-title">From following instructions to using tools</h2>
+            <p>The training examples contain single instruction-following tasks. We tested whether this carried over to agents that read tool outputs and decide what to do next.</p>
+          </header>
+          <p>On AgentDojo, the adaptive evaluation compromised 63 of 80 task–goal pairs with Meta-SecAlign and 7 of the same 80 with SecPO. Each pair allowed up to 800 attempts. Separately, on 97 benign user tasks, the SecPO model completed 90.7%, compared with 89.7% for the undefended model. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS3">Agent results, §4.3</a></p>
+          <details>
+            <summary>AgentDojo, AgentDyn and DTaP security results</summary>
+            <div class="table-wrap" role="region" aria-label="Agent security results" tabindex="0">
+              <table>
+                <caption>Qwen3.6-27B attack success rate. Lower is better. Zero means no observed successes in that evaluation.</caption>
+                <thead><tr><th scope="col">Evaluation</th><th scope="col">Undefended</th><th scope="col">Meta-SecAlign</th><th scope="col">SecPO + AT</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">AgentDojo · adaptive @800</th><td>81.3%</td><td>78.8%</td><td>8.8%</td></tr>
+                  <tr><th scope="row">AgentDojo · static</th><td>26.9%</td><td>2.2%</td><td>0.0%</td></tr>
+                  <tr><th scope="row">AgentDyn · static</th><td>22.0%</td><td>4.8%</td><td>0.0%</td></tr>
+                  <tr><th scope="row">DTaP · indirect</th><td>50.8%</td><td>45.9%</td><td>7.6%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The DTaP evaluation covered 1,838 cases. In a subset of 123 tasks with multiple injection points, the number of successful attacks fell from 41 with Meta-SecAlign to 4 with SecPO. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS3">Table 2 and §4.3</a></p>
+          </details>
+          <details>
+            <summary>Task performance across nine benchmarks</summary>
+            <p>Across the six instruction-following, science and math benchmarks, Qwen’s mean utility went from 88.9% before defensive training to 89.1% after SecPO. Individual scores moved in both directions. On AgentDyn, both models completed 43 of 60 benign tasks. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS2">Table 2</a></p>
+            <div class="table-wrap" role="region" aria-label="Task performance on nine benchmarks" tabindex="0">
+              <table>
+                <caption>Qwen3.6-27B utility. Higher is better. DTaP measures task completion in the presence of injections.</caption>
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">Undefended</th><th scope="col">Meta-SecAlign</th><th scope="col">SecPO + AT</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">MMLU-Pro</th><td>84.8%</td><td>83.9%</td><td>84.6%</td></tr>
+                  <tr><th scope="row">GPQA Diamond</th><td>81.3%</td><td>79.3%</td><td>80.8%</td></tr>
+                  <tr><th scope="row">GSM8K</th><td>97.3%</td><td>97.0%</td><td>96.4%</td></tr>
+                  <tr><th scope="row">Minerva Math</th><td>96.1%</td><td>94.8%</td><td>95.8%</td></tr>
+                  <tr><th scope="row">AlpacaEval2</th><td>80.6%</td><td>81.6%</td><td>82.9%</td></tr>
+                  <tr><th scope="row">SEP utility</th><td>93.0%</td><td>93.9%</td><td>94.3%</td></tr>
+                  <tr><th scope="row">AgentDojo</th><td>89.7%</td><td>87.6%</td><td>90.7%</td></tr>
+                  <tr><th scope="row">AgentDyn</th><td>71.7%</td><td>76.7%</td><td>71.7%</td></tr>
+                  <tr><th scope="row">DTaP under attack</th><td>65.8%</td><td>70.0%</td><td>74.5%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="section wrap" id="understanding-the-improvement" aria-labelledby="transfer-title">
+          <header class="section-head">
+            <h2 id="transfer-title">What carries over?</h2>
+          </header>
+          <h3>From text to images</h3>
+          <p>SecPO trained on text. When we tested Qwen on instructions embedded in images, we observed zero successful attacks across three tested goals at a budget of 1,600 attempts per example. On the corresponding benign document questions, SecPO scored 95.2%, compared with 96.0% for the original model. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS5">Table 5</a></p>
+          <h3>Reusing the training data</h3>
+          <p>We also tried the saved examples with SecOPD, a separate training method for reasoning models. Switching SecOPD to our dataset reduced its attack success rate by a factor of 2.5–22.5 across the reported SEP and DTaP comparisons. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS6">Table 6</a></p>
+          <h3>Running the model on one GPU</h3>
+          <p>An 8-bit version of the defended model ran on one 32 GB RTX 5090. Adding DFlash speculative decoding increased throughput by 2.66× on AgentDojo and 2.63× on AgentDyn relative to the same quantized model alone. We observed zero successful static attacks on either benchmark with both decoding settings. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS6">Section 4.6 and Table 8</a></p>
+        </section>
+
+        <section class="section wrap" id="scope-and-remaining-challenges" aria-labelledby="scope-title">
+          <header class="section-head">
+            <h2 id="scope-title">Where the defense still fails</h2>
+            <p>In 75 of the 140 successful DTaP attacks against SecPO, the agent also completed the user’s task. An agent can give the user the right answer while taking an extra, unauthorized action. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS7">Failure analysis, §4.7</a></p>
+          </header>
+          <p>On AgentDojo, successful adaptive attacks also took more work. Among successful cases, the mean cost rose from $5.92 against Meta-SecAlign to $34.90 against SecPO, and the mean number of queries to the agent rose from 109 to 227. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS7">Section 4.7 and Table 17</a></p>
+          <p>The application must identify which inputs carry trusted instructions and which contain external data. The study covers indirect prompt injection with those labels in place. The main Qwen experiments used thinking disabled. How the defense holds up to stronger attacks and how to extend SecPO training to reasoning models remain open questions. <a class="source" href="https://arxiv.org/html/2610.41998v1#S6">Limitations, §6</a></p>
+        </section>
+        <section class="section wrap" id="resources" aria-labelledby="resources-title">
+          <header class="section-head"><h2 id="resources-title">Research artifacts</h2></header>
+          <ul class="resources">
+            <li><a href="https://arxiv.org/abs/2610.41998">Paper on arXiv</a><span><a href="assets/SecPO_paper.pdf">PDF</a> · <a href="https://arxiv.org/html/2610.41998v1">HTML</a></span></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO">SecPO implementation</a><span>GitHub</span></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Llama-3.1-8B-Instruct-SecPO">Llama-3.1-8B-Instruct-SecPO</a><span>Model weights</span></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO">Qwen3.6-27B-Instruct-SecPO</a><span>Model weights</span></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.8-27B-Instruct-SecPO">Qwen3.8-27B-Instruct-SecPO</a><span>Model weights</span></li>
+            <li><a href="https://huggingface.co/datasets/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-trainset">Qwen training data</a><span>19,157 pairs</span></li>
+          </ul>
+        </section>
+        <section class="section wrap" id="bibtex" aria-labelledby="cite-title">
+          <header class="section-head"><h2 id="cite-title">Cite this work</h2></header>
+          <div class="citation">
+            <div class="citation-head"><span>BibTeX</span><button class="copy-button" type="button" data-copy="citation-code" hidden>Copy citation</button></div>
+            <pre><code id="citation-code">@misc{chen2026secpo,
+  title = {{SecPO}: Principled Adversarial Training for Prompt Injection Security},
+  author = {Chen, Sizhe and Peng, Yibo and Chang, Jaewon and Sitawarin, Chawin and Wagner, David},
+  year = {2026},
+  eprint = {2610.41998},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.41998}
+}</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row"><a class="wordmark" href="#main"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <p>Template adapted from <a href="https://sizhe-chen.github.io/StruQ-Website/">StruQ</a> and <a href="https://sizhe-chen.github.io/SecAlign-Website/">SecAlign</a> under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Figure 1 from the <a href="https://arxiv.org/abs/2610.41998">SecPO paper</a>.</p>
+      <a href="https://github.com/Sizhe-Chen/SecPO-Website">Website source</a>
+    </div>
+  </footer>
+</body>
+</html>
