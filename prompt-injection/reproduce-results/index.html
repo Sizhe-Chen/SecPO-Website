@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can I verify SecPO results from the published files? | SecPO</title>
+  <meta name="description" content="Check SecPO’s published results with the official Python script. Recalculate DTaP rates from 33 groups of cases and verify how SEP scores are rounded.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How can I verify SecPO results from the published files? | SecPO">
+  <meta property="og:description" content="Check SecPO’s published results with the official Python script. Recalculate DTaP rates from 33 groups of cases and verify how SEP scores are rounded.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/#article",
+      "headline": "How can I verify SecPO results from the published files?",
+      "description": "Check SecPO’s published results with the official Python script. Recalculate DTaP rates from 33 groups of cases and verify how SEP scores are rounded.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/",
+      "inLanguage": "en",
+      "articleSection": "Using the research",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/main_results/README.md",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/scripts/recompute_main_table_cells.py",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/main_results/qwen36_27b/secpo/dtap_shard_summaries.jsonl",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/main_results/qwen36_27b/secpo/sep_static_summary.tsv",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/REPRODUCIBILITY.md",
+        "https://arxiv.org/html/2610.41998v1#S4.SS1",
+        "https://github.com/Sizhe-Chen/SecPO#agentdojo-genetic-attack"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do the DTaP success counts overlap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The agent can complete the requested task and also carry out an unauthorized action. The two rates have the same denominator and measure separate outcomes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a passing check establish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The indexed summaries agree with the reported percentages at the published precision. An independent replication would also require the model revisions, benchmark environments, settings and scoring services."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How can I verify SecPO results from the published files?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How can I verify SecPO results from the published files?",
+      "description": "The SecPO repository includes a Python script that checks 27 reported values against saved evaluation summaries. You can audit those values without a GPU or model service. This checks the published arithmetic. Repeating the model evaluations requires additional resources.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "1. Find the metric in the results index",
+          "text": "Open main_results/README.md in the SecPO repository and record the repository revision. Match the model family, checkpoint and metric. For the defended Qwen3.6-27B model, the DTaP attack success and utility entries both point to main_results/qwen36_27b/secpo/dtap_shard_summaries.jsonl. Check that the value you want appears in the index. The main AgentDojo Genetic result has no entry there. The project page reports 3.8% for SecPO in the USENIX Security 2027 comparison, and the original arXiv v1 table reports 8.8%. The runs used different attacker models. Neither figure can be recovered from the indexed summaries.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "2. Run the official checker",
+          "text": "Download the repository at the revision you recorded. From its root directory, run python scripts/recompute_main_table_cells.py. The script prints each reported percentage alongside the value calculated from the corresponding summary. It returns a nonzero exit status if a value differs after rounding to one decimal place. Add --format json to save structured results through your usual reporting tools. For a mismatch, check the file path and checkpoint first. The index lists SecPO and SecPO without adversarial training separately.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "3. Check one calculation by hand",
+          "text": "Read the overall object on each of the 33 lines in the DTaP file. Sum completed, task_successes and attack_successes separately. You should get 1,838 completed cases, 1,370 user tasks completed successfully and 140 successful attacks. Divide each success count by 1,838 and multiply by 100. Pooling counts gives every case equal weight despite differences in group size.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/#step-3"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#deployment">Using the research</a><span class="divider">/</span>25 of 25</p>
+        <h1>How can I verify SecPO results from the published files?</h1>
+        <p class="answer">The SecPO repository includes a Python script that checks 27 reported values against saved evaluation summaries. You can audit those values without a GPU or model service. This checks the published arithmetic. Repeating the model evaluations requires additional resources.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>1. Find the metric in the results index</h2>
+          <p>Open main_results/README.md in the SecPO repository and record the repository revision. Match the model family, checkpoint and metric. For the defended Qwen3.6-27B model, the DTaP attack success and utility entries both point to main_results/qwen36_27b/secpo/dtap_shard_summaries.jsonl.</p>
+          <p>Check that the value you want appears in the index. The main AgentDojo Genetic result has no entry there. The project page reports 3.8% for SecPO in the USENIX Security 2027 comparison, and the original arXiv v1 table reports 8.8%. The runs used different attacker models. Neither figure can be recovered from the indexed summaries.</p>
+        </section>
+        <section id="step-2">
+          <h2>2. Run the official checker</h2>
+          <p>Download the repository at the revision you recorded. From its root directory, run python scripts/recompute_main_table_cells.py. The script prints each reported percentage alongside the value calculated from the corresponding summary. It returns a nonzero exit status if a value differs after rounding to one decimal place.</p>
+          <p>Add --format json to save structured results through your usual reporting tools. For a mismatch, check the file path and checkpoint first. The index lists SecPO and SecPO without adversarial training separately.</p>
+        </section>
+        <section id="step-3">
+          <h2>3. Check one calculation by hand</h2>
+          <p>Read the overall object on each of the 33 lines in the DTaP file. Sum completed, task_successes and attack_successes separately. You should get 1,838 completed cases, 1,370 user tasks completed successfully and 140 successful attacks. Divide each success count by 1,838 and multiply by 100. Pooling counts gives every case equal weight despite differences in group size.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Checks against the released Qwen3.6-27B SecPO summaries</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Source value</th><th scope="col">Reported</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">DTaP utility under attack</th><td>1,370 of 1,838</td><td>74.5%</td></tr>
+                <tr><th scope="row">DTaP attack success</th><td>140 of 1,838</td><td>7.6%</td></tr>
+                <tr><th scope="row">SEP static attack success</th><td>1.77%</td><td>1.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Reconciling a result with extra decimal places</h2>
+          <p>A reviewer finds 1.77% in sep_static_summary.tsv and 1.8% in the table. Locate the Combined non-adaptive row and round once to one decimal place. The two values agree. Adding the individual rows would double-count examples where more than one test succeeded.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Do the DTaP success counts overlap?</h3>
+          <p>Yes. The agent can complete the requested task and also carry out an unauthorized action. The two rates have the same denominator and measure separate outcomes.</p>
+          <h3>What does a passing check establish?</h3>
+          <p>The indexed summaries agree with the reported percentages at the published precision. An independent replication would also require the model revisions, benchmark environments, settings and scoring services.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/main_results/README.md">Official results index and file formats</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/scripts/recompute_main_table_cells.py">Python script for checking the table values</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/main_results/qwen36_27b/secpo/dtap_shard_summaries.jsonl">Qwen3.6 SecPO DTaP summaries</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/main_results/qwen36_27b/secpo/sep_static_summary.tsv">Qwen3.6 SecPO static SEP summary</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/REPRODUCIBILITY.md">Reproducibility notes and runtime requirements</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO arXiv v1, Section 4.1, evaluation settings</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO#agentdojo-genetic-attack">Repository notes for the AgentDojo Genetic results</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../secpo-models/">Which SecPO checkpoint should I use for a prompt injection study?</a></li>
+          <li><a href="../message-roles/">How do I format trusted instructions and untrusted data for SecPO?</a></li>
+          <li><a href="../training-data/">What is in the SecPO training dataset, and how can I reuse it?</a></li>
+          <li><a href="../quantization/">How does 8-bit quantization affect SecPO speed and security?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../asr-at-800/">What does ASR@800 mean in prompt injection evaluations?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

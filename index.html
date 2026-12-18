@@ -3,15 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecPO: Principled Adversarial Training for Prompt Injection Security · USENIX Security 2027</title>
-  <meta name="description" content="USENIX Security 2027 · On AgentDojo, SecPO + AT reduces adaptive attack success from 73.8% with Meta-SecAlign to 3.8%, with 90.7% benign utility on Qwen3.6-27B.">
+  <title>SecPO | Prompt Injection Defense for AI Agents</title>
+  <meta name="description" content="Read the SecPO paper on defending AI agents against indirect prompt injection. Explore the arXiv PDF, AgentDojo results, training data and open models.">
+  <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#f8f7f1">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="SecPO: Principled Adversarial Training for Prompt Injection Security · USENIX Security 2027">
   <meta property="og:description" content="USENIX Security 2027 · On AgentDojo, SecPO + AT reduces adaptive attack success from 73.8% with Meta-SecAlign to 3.8%, with 90.7% benign utility on Qwen3.6-27B.">
   <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/">
   <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/secpo-prompt-injection-defense.png">
   <meta property="og:image:alt" content="AgentDojo security and benign utility for open and proprietary defenses. SecPO achieves 3.8% attack success and 90.7% benign utility.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SecPO | Prompt Injection Defense for AI Agents">
+  <meta name="twitter:description" content="How can an agent use untrusted documents and tool outputs while following the user’s request? Read the SecPO paper and explore the results.">
   <meta name="citation_title" content="SecPO: Principled Adversarial Training for Prompt Injection Security">
   <meta name="citation_author" content="Sizhe Chen">
   <meta name="citation_author" content="Yibo Peng">
@@ -24,6 +28,40 @@
   <meta name="citation_arxiv_id" content="2610.41998">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.41998">
   <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/">
+  <link rel="sitemap" type="application/xml" href="https://sizhe-chen.github.io/SecPO-Website/sitemap.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://sizhe-chen.github.io/SecPO-Website/",
+    "name": "SecPO | Prompt Injection Defense for AI Agents",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "ScholarlyArticle",
+      "@id": "https://arxiv.org/abs/2610.41998",
+      "url": "https://arxiv.org/abs/2610.41998",
+      "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+      "description": "Secure Preference Optimization trains language models to follow trusted requests when documents and tool results contain competing instructions.",
+      "author": [
+        {"@type": "Person", "name": "Sizhe Chen", "url": "https://sizhe-chen.github.io/"},
+        {"@type": "Person", "name": "Yibo Peng", "url": "https://pppyb.github.io/"},
+        {"@type": "Person", "name": "Jaewon Chang", "url": "https://www.jaewon.io/"},
+        {"@type": "Person", "name": "Chawin Sitawarin", "url": "https://chawins.github.io/"},
+        {"@type": "Person", "name": "David Wagner", "url": "https://simons.berkeley.edu/people/david-wagner-0"}
+      ],
+      "datePublished": "2026-10-30",
+      "identifier": "arXiv:2610.41998",
+      "sameAs": "https://doi.org/10.48550/arXiv.2610.41998",
+      "about": ["Indirect prompt injection", "AI agent security", "Adversarial training"],
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://arxiv.org/pdf/2610.41998"
+      }
+    },
+    "relatedLink": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
@@ -34,6 +72,8 @@
     <nav class="wrap nav-row" aria-label="Main navigation">
       <a class="wordmark" href="#main" aria-label="SecPO home"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
       <div class="top-links">
+        <a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">Paper (PDF)</a>
+        <a href="prompt-injection/">Guide</a>
         <a href="#method">Method</a>
         <a href="#abstract">Results</a>
         <a href="#resources">Resources</a>
@@ -55,7 +95,7 @@
       <header class="intro">
         <p class="meta"><strong class="venue">USENIX Security 2027</strong><span class="divider" aria-hidden="true">/</span><a href="https://arxiv.org/abs/2610.41998">arXiv 2610.41998</a></p>
         <h1 aria-label="SecPO: Principled Adversarial Training for Prompt Injection Security"><span class="display-name">SecPO</span> <span class="full-title">Principled Adversarial Training for Prompt Injection Security</span></h1>
-        <p class="deck">Can we achieve both goals: <mark>strong security</mark> and <mark>the same utility</mark> as the undefended model?</p>
+        <p class="deck">SecPO trains AI agents to resist <mark>indirect prompt injection</mark> while using information from emails, documents and tool results to complete the user’s task.</p>
         <p class="authors">
           <a href="https://sizhe-chen.github.io/">Sizhe Chen</a><sup>1</sup>,
           <a href="https://pppyb.github.io/">Yibo Peng</a><sup>1</sup>,
@@ -65,7 +105,7 @@
         </p>
         <p class="affiliations"><sup>1</sup> UC Berkeley <span>·</span> <sup>2</sup> Anthropic<br><small>* Work done at Google DeepMind</small></p>
         <div class="hero-actions">
-          <a class="solid-link" href="https://arxiv.org/pdf/2610.41998">arXiv PDF</a>
+          <a class="solid-link" href="https://arxiv.org/pdf/2610.41998" type="application/pdf">Read paper (arXiv PDF)</a>
           <a class="plain-link" href="https://github.com/Sizhe-Chen/SecPO">Code</a>
           <a class="plain-link" href="#resources">Models &amp; data</a>
           <a class="plain-link" href="#bibtex">BibTeX</a>
@@ -123,6 +163,7 @@
           <p class="meta">AgentDojo <span class="divider" aria-hidden="true">/</span> Qwen3.6-27B <span class="divider" aria-hidden="true">/</span> SecPO + <abbr title="Adversarial training">AT</abbr></p>
           <h2 id="lead-title">Mitigating adaptive prompt injections while preserving benign utility</h2>
           <p>Under Genetic attacks on AgentDojo, our model reduces adaptive <abbr title="Attack success rate">ASR</abbr> from <strong>73.8%</strong> (Meta-SecAlign) to <strong>3.8%</strong>, compared with 98.8% for the undefended model.</p>
+          <p class="result-source">USENIX Security 2027 results. <a href="prompt-injection/secpo-results/">Compare with the earlier arXiv measurements</a>.</p>
         </div>
         <dl class="key-results" aria-label="SecPO with adversarial training on AgentDojo">
           <div><dt>Attack success rate ↓</dt><dd>3.8<span>%</span></dd></div>
@@ -147,6 +188,7 @@
         <a href="#generalization-to-tool-using-agents">Tool-using agents</a>
         <a href="#understanding-the-improvement">Transfer and inference</a>
         <a href="#scope-and-remaining-challenges">Limitations</a>
+        <a href="#guide">Prompt injection guide</a>
         <a href="#resources">Resources</a>
         <a href="#bibtex">Citation</a>
       </nav>
@@ -287,6 +329,22 @@
             <summary>Remaining successful attacks and the costs</summary>
             <p>Our recipe significantly increases adaptive attack cost. Remaining successful attacks against our defended model exhibit social engineering patterns. <a class="source" href="https://arxiv.org/html/2610.41998v1#S4.SS7">arXiv §4.7</a></p>
           </details>
+        </section>
+        <section class="section wrap" id="guide" aria-labelledby="guide-title">
+          <header class="section-head">
+            <p class="meta">Prompt injection guide</p>
+            <h2 id="guide-title">How can an agent read a request without acting on it?</h2>
+            <p>An email assistant should be able to summarize a sender’s request to reschedule a meeting while leaving the calendar untouched. SecPO studies how to teach that distinction when the application labels the user’s instructions and the sender’s message separately.</p>
+          </header>
+          <p>Read the <a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper on prompt injection defense (arXiv PDF)</a> or explore the questions behind the experiments.</p>
+          <ul class="resources">
+            <li><a href="prompt-injection/what-is-prompt-injection/">What is prompt injection?</a><span>Basics</span></li>
+            <li><a href="prompt-injection/secpo-vs-dpo/">How does SecPO differ from DPO?</a><span>Training</span></li>
+            <li><a href="prompt-injection/asr-at-800/">What does ASR@800 measure?</a><span>Evaluation</span></li>
+            <li><a href="prompt-injection/tool-outputs/">How should an agent handle untrusted tool outputs?</a><span>Applications</span></li>
+            <li><a href="prompt-injection/message-roles/">How do I format inputs for SecPO?</a><span>Deployment</span></li>
+          </ul>
+          <p><a href="prompt-injection/">Browse all 25 questions about prompt injection and SecPO</a></p>
         </section>
         <section class="section wrap" id="resources" aria-labelledby="resources-title">
           <header class="section-head">

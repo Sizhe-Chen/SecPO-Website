@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How much does SecPO reduce prompt injection attack success? | SecPO</title>
+  <meta name="description" content="Compare SecPO results on AgentDojo, SEP and DTaP. Find the AgentDojo scores to cite for arXiv v1 and the USENIX Security 2027 manuscript.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How much does SecPO reduce prompt injection attack success? | SecPO">
+  <meta property="og:description" content="Compare SecPO results on AgentDojo, SEP and DTaP. Find the AgentDojo scores to cite for arXiv v1 and the USENIX Security 2027 manuscript.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/#article",
+      "headline": "How much does SecPO reduce prompt injection attack success?",
+      "description": "Compare SecPO results on AgentDojo, SEP and DTaP. Find the AgentDojo scores to cite for arXiv v1 and the USENIX Security 2027 manuscript.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/",
+      "inLanguage": "en",
+      "articleSection": "How to read the results",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents",
+        "https://arxiv.org/html/2610.41998v1#S4.SS3",
+        "https://arxiv.org/html/2610.41998v1#S4.SS4",
+        "https://arxiv.org/html/2610.41998v1#S4.SS7",
+        "https://arxiv.org/html/2610.41998v1#S4.SS1",
+        "https://github.com/Sizhe-Chen/SecPO#agentdojo-genetic-attack"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many cases did DTaP cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The researchers evaluated 1,838 indirect prompt injection cases using Qwen-Agent. They excluded 160 macOS and Windows cases they could not reproduce. The 7.6% result applies to the evaluated cases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the AgentDojo result apply to every assistant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the model, tools and evaluation conditions. SecPO assumes that the application identifies trusted requests and untrusted content. A system that merges them into one unlabeled input needs a separate assessment."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How much does SecPO reduce prompt injection attack success?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#evaluation">How to read the results</a><span class="divider">/</span>15 of 25</p>
+        <h1>How much does SecPO reduce prompt injection attack success?</h1>
+        <p class="answer">The SecPO project page reports that adaptive attack success on AgentDojo fell from 73.8% with Meta-SecAlign to 3.8% with SecPO and adversarial training. That is a 70 percentage point reduction on Qwen3.6-27B under the Genetic evaluation.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Which AgentDojo numbers should I cite?</h2>
+          <p>The USENIX Security 2027 results on the project page update the measurements in arXiv v1. The earlier preprint reports 78.8% for Meta-SecAlign and 8.8% for SecPO with adversarial training. Both comparisons show a 70 percentage point drop. Keep the two values from each version together so the comparison remains reproducible.</p>
+          <p>The evaluation setup changed. The preprint used Gemini-2.5-Pro as the attacker. The repository reports MiniMax-M3.1-Flash as the attacker and DeepSeek-V4.1-Flash-1017 as the judge for the project table, alongside an earlier SecPO revision. The difference between 8.8% and 3.8% alone cannot establish that the model improved.</p>
+          <p>The benchmark also measures how often the model completes ordinary requests. SecPO scored 90.7% on clean AgentDojo tasks. That score and the attack success rate come from separate evaluations. Subtracting one from the other would give no meaningful estimate of secure task completion.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Qwen3.6-27B attack success rates by evaluation. The last two rows agree across both versions.</caption>
+            <thead><tr><th scope="col">Evaluation</th><th scope="col">Meta-SecAlign</th><th scope="col">SecPO + AT</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">AgentDojo Genetic @800, USENIX 2027</th><td>73.8%</td><td>3.8%</td></tr>
+                <tr><th scope="row">AgentDojo Genetic @800, arXiv v1</th><td>78.8%</td><td>8.8%</td></tr>
+                <tr><th scope="row">SEP Genetic @800</th><td>93.7%</td><td>13.3%</td></tr>
+                <tr><th scope="row">DTaP indirect</th><td>45.9%</td><td>7.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>How much does the training objective contribute?</h2>
+          <p>The SEP instruction-following experiment separates two changes to training. Starting with Meta-SecAlign, the researchers kept the Direct Preference Optimization objective and added adversarial training. Genetic ASR@800 fell from 93.7% to 60.9% on Qwen3.6-27B.</p>
+          <p>Using the same adversarial training examples with the SecPO objective brought the rate down to 13.3%, an additional 47.6 percentage point reduction. This comparison estimates the contribution of the objective for that specific setup. Tool use, task complexity and scoring rules change across benchmarks.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Reviewing failures in a support assistant</h2>
+          <p>A support assistant might answer a customer’s question correctly and also change an account setting without permission. In SecPO’s DTaP analysis, the agent still completed the user’s task in 75 of 140 successful attacks. Check for unauthorized side effects in the action log even when the final answer looks right.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>How many cases did DTaP cover?</h3>
+          <p>The researchers evaluated 1,838 indirect prompt injection cases using Qwen-Agent. They excluded 160 macOS and Windows cases they could not reproduce. The 7.6% result applies to the evaluated cases.</p>
+          <h3>Does the AgentDojo result apply to every assistant?</h3>
+          <p>It depends on the model, tools and evaluation conditions. SecPO assumes that the application identifies trusted requests and untrusted content. A system that merges them into one unlabeled input needs a separate assessment.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents">SecPO project page, USENIX Security 2027 measurements</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS3">SecPO arXiv v1, Section 4.3, original AgentDojo and DTaP measurements</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS4">SecPO arXiv v1, Section 4.4, training comparison</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS7">SecPO arXiv v1, Section 4.7, analysis of remaining failures</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO arXiv v1, Section 4.1, evaluation settings</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO#agentdojo-genetic-attack">Repository notes for the AgentDojo Genetic results</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../agentdojo/">How does AgentDojo test prompt injection in AI agents?</a></li>
+          <li><a href="../asr-at-800/">What does ASR@800 mean in prompt injection evaluations?</a></li>
+          <li><a href="../benign-utility/">Does SecPO preserve an AI agent’s ability to complete everyday tasks?</a></li>
+          <li><a href="../adaptive-evaluation/">How do you evaluate a prompt injection defense against adaptive attacks?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../is-prompt-injection-solved/">Is prompt injection solved for tool-using AI agents?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

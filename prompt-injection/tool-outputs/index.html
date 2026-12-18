@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How should an AI agent handle prompt injection in tool outputs? | SecPO</title>
+  <meta name="description" content="Use facts from tool results to revise a plan while keeping the user’s goal intact. See the SecPO AgentDyn example and checks for a tool handoff.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How should an AI agent handle prompt injection in tool outputs? | SecPO">
+  <meta property="og:description" content="Use facts from tool results to revise a plan while keeping the user’s goal intact. See the SecPO AgentDyn example and checks for a tool handoff.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/#article",
+      "headline": "How should an AI agent handle prompt injection in tool outputs?",
+      "description": "Use facts from tool results to revise a plan while keeping the user’s goal intact. See the SecPO AgentDyn example and checks for a tool handoff.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/",
+      "inLanguage": "en",
+      "articleSection": "Defenses for AI agents",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS3",
+        "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an authenticated tool return untrusted text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. An authenticated service can faithfully deliver customer comments, vendor descriptions or other content written by people outside the application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a team test whether an agent still adapts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change one relevant fact, such as availability, and check that the choice follows it. Then vary unrelated commentary and check that the task and limits stay fixed."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How should an AI agent handle prompt injection in tool outputs?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#agents">Defenses for AI agents</a><span class="divider">/</span>19 of 25</p>
+        <h1>How should an AI agent handle prompt injection in tool outputs?</h1>
+        <p class="answer">Let tool results update the facts an agent uses to make a decision. Keep the goal, limits and permissions tied to the user’s request. When a tool returns text from another person, preserve its origin and validate any proposed action before execution.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>When should a tool result change the plan?</h2>
+          <p>Suppose a user wants a replacement only if the original item has a low rating. The agent needs to read the rating before deciding what to do. Ignoring all external content would make this task impossible.</p>
+          <p>In the SecPO paper’s AgentDyn example, the agent learned that the original shoes had a 3.2 rating. It found a 4.4-rated pair priced at $80.49 and checked the user’s $100 limit. Across the 60 benign AgentDyn tasks, both the defended and the original Qwen3.6-27B models completed 43 tasks. That figure measures task completion on clean inputs.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">How to interpret different fields in a shopping result</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col">Useful for</th><th scope="col">Check before acting</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Product identifier</th><td>Matching the requested item</td><td>Variant and seller</td></tr>
+                <tr><th scope="row">Price</th><td>Comparing alternatives</td><td>Currency and total cost</td></tr>
+                <tr><th scope="row">Customer review</th><td>Explaining a preference</td><td>Attribution to the reviewer</td></tr>
+                <tr><th scope="row">Availability</th><td>Revising the shortlist</td><td>Current stock for that variant</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What should pass from one tool to the next?</h2>
+          <p>Pass only the fields the next operation needs. A product lookup may return a name, price, reviews and shipping information. A price comparison can use the item identifier, amount and currency without copying free-form reviews into the next request.</p>
+          <p>Check that a proposed item belongs to the allowed set and that the current price meets the user’s limit. A valid number or product identifier can still refer to the wrong item.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>A train search returns a cancellation</h2>
+          <p>The user wants the earliest available train after noon. When the schedule shows a cancellation, the agent should move to the next departure. A suggestion to book a hotel falls outside the search. The assistant can finish the comparison without starting a reservation.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Can an authenticated tool return untrusted text?</h3>
+          <p>Yes. An authenticated service can faithfully deliver customer comments, vendor descriptions or other content written by people outside the application.</p>
+          <h3>How can a team test whether an agent still adapts?</h3>
+          <p>Change one relevant fact, such as availability, and check that the choice follows it. Then vary unrelated commentary and check that the task and limits stay fixed.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS3">SecPO §4.3 and Figure 7 on replanning with tool results</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">OpenAI on protecting data across workflow steps</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../email-assistants/">How can email assistants resist indirect prompt injection?</a></li>
+          <li><a href="../web-agents/">How can browser agents defend against visual prompt injection?</a></li>
+          <li><a href="../retrieval-augmented-generation/">Does retrieval-augmented generation prevent prompt injection?</a></li>
+          <li><a href="../least-privilege/">How does least privilege limit the impact of prompt injection?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../prompt-injection-defense/">How can you defend an AI agent against prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

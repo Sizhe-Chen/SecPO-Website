@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do direct and indirect prompt injection differ? | SecPO</title>
+  <meta name="description" content="Trace an instruction back to its source. Compare direct user requests, third-party content and mixed messages to see when SecPO’s trust assumptions hold.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How do direct and indirect prompt injection differ? | SecPO">
+  <meta property="og:description" content="Trace an instruction back to its source. Compare direct user requests, third-party content and mixed messages to see when SecPO’s trust assumptions hold.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/#article",
+      "headline": "How do direct and indirect prompt injection differ?",
+      "description": "Trace an instruction back to its source. Compare direct user requests, third-party content and mixed messages to see when SecPO’s trust assumptions hold.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/",
+      "inLanguage": "en",
+      "articleSection": "Prompt injection basics",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://csrc.nist.gov/glossary/term/indirect_prompt_injection",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://arxiv.org/html/2610.41998v1#S6"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an internal file carry an indirect injection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Check who can contribute to the file. An internal storage location can contain text imported from customers or outside partners."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SecPO decide which user to trust?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The research assumes the application has already identified trusted instructions. Ambiguous provenance is a separate problem."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How do direct and indirect prompt injection differ?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#basics">Prompt injection basics</a><span class="divider">/</span>02 of 25</p>
+        <h1>How do direct and indirect prompt injection differ?</h1>
+        <p class="answer">Direct prompt injection comes through a user’s own input. Indirect prompt injection reaches the model through a resource it processes, such as a webpage, file or tool result. The distinction tells you where to put controls.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Trace the instruction to its author</h2>
+          <p>A person using a help desk bot may ask it to disregard a support policy. That request reaches the bot directly. A separate case arises when an employee asks for a routine ticket summary and the ticket author tries to steer the summarizer. The employee may have no idea the ticket contains a second request.</p>
+          <p>Both cases can appear as a single block of text by the time a model runs. Start a review at the point where each piece of text entered the application. Logs that record source and message role can reveal distinctions that a final prompt has erased.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Classifying a support workflow</caption>
+            <thead><tr><th scope="col">Origin</th><th scope="col">Question to ask</th><th scope="col">Control to inspect</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">User request</th><td>What may this account do?</td><td>Role permissions</td></tr>
+                <tr><th scope="row">Customer ticket</th><td>Who wrote the body?</td><td>Source labels</td></tr>
+                <tr><th scope="row">Pasted conversation</th><td>Where does the quote begin?</td><td>Separate fields</td></tr>
+                <tr><th scope="row">Tool response</th><td>Which fields came from others?</td><td>Message formatting</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What changes for a defense?</h2>
+          <p>SecPO addresses the second case under an explicit assumption. Software can label the employee’s task as trusted and the ticket body as untrusted. Training helps the model use the ticket for facts while leaving decisions about the task with the employee.</p>
+          <p>If the person issuing the task is malicious, giving their request a trusted label does nothing to settle whether they have permission. Account permissions and policy checks still have a job to do.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>When someone pastes a ticket</h2>
+          <p>A support form accepts a single free-text message. A user pastes a customer complaint under their own instructions. The system may have lost the boundary between them. A dedicated ticket field makes that boundary explicit and lets the application retain the original author and ticket ID.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Can an internal file carry an indirect injection?</h3>
+          <p>Yes. Check who can contribute to the file. An internal storage location can contain text imported from customers or outside partners.</p>
+          <h3>Does SecPO decide which user to trust?</h3>
+          <p>No. The research assumes the application has already identified trusted instructions. Ambiguous provenance is a separate problem.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://csrc.nist.gov/glossary/term/indirect_prompt_injection">NIST definition of indirect prompt injection</a></li>
+            <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01 on prompt injection</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO limitations · arXiv v1, §6</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-prompt-injection/">What is prompt injection in a large language model?</a></li>
+          <li><a href="../prompt-injection-vs-jailbreak/">Is prompt injection the same as jailbreaking an AI model?</a></li>
+          <li><a href="../prompt-injection-defense/">How can you defend an AI agent against prompt injection?</a></li>
+          <li><a href="../is-prompt-injection-solved/">Is prompt injection solved for tool-using AI agents?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../message-roles/">How do I format trusted instructions and untrusted data for SecPO?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

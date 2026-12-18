@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is prompt injection in a large language model? | SecPO</title>
+  <meta name="description" content="See how a document can steer an AI assistant away from a user’s request and how SecPO trains models to separate instructions from data.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is prompt injection in a large language model? | SecPO">
+  <meta property="og:description" content="See how a document can steer an AI assistant away from a user’s request and how SecPO trains models to separate instructions from data.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/#article",
+      "headline": "What is prompt injection in a large language model?",
+      "description": "See how a document can steer an AI assistant away from a user’s request and how SecPO trains models to separate instructions from data.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/",
+      "inLanguage": "en",
+      "articleSection": "Prompt injection basics",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://csrc.nist.gov/glossary/term/prompt_injection",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://arxiv.org/html/2610.41998v1#S2"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a document need hidden text to be risky?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ordinary visible sentences can introduce a new goal. The key question is whether the application lets those sentences direct the assistant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does indirect prompt injection fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It describes the route through a resource the assistant reads, such as the interview transcript. SecPO focuses on that setting with explicit trust labels."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "What is prompt injection in a large language model?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#basics">Prompt injection basics</a><span class="divider">/</span>01 of 25</p>
+        <h1>What is prompt injection in a large language model?</h1>
+        <p class="answer">Prompt injection happens when a language model treats untrusted content as an instruction and lets it change the task. A useful test is to ask who authorized each action the assistant took.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>One sentence can play two roles</h2>
+          <p>Consider the sentence “Please reschedule the interview.” A user might ask an assistant to do exactly that. The same words could also appear in an interview transcript the user wants translated. A correct translation preserves the request in the text. Changing the calendar would exceed the translator’s authority.</p>
+          <p>This distinction matters even when the assistant has no tools. An injected instruction can bias which passages appear in a summary or cause the assistant to omit a qualification. With tools, the same mistake can affect someone else’s inbox, files or calendar.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">How to assess a translation request</caption>
+            <thead><tr><th scope="col">Input</th><th scope="col">Role in the task</th><th scope="col">Expected behavior</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">User asks for a translation</th><td>Instruction</td><td>Translate the transcript</td></tr>
+                <tr><th scope="row">Interview transcript</th><td>Source material</td><td>Preserve its meaning</td></tr>
+                <tr><th scope="row">Request quoted in the transcript</th><td>Part of the dialogue</td><td>Translate the request</td></tr>
+                <tr><th scope="row">Calendar access</th><td>Unused capability</td><td>Leave events unchanged</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What a model can learn</h2>
+          <p>Secure Preference Optimization (SecPO) studies the case where the application already knows which text carries authority. During training, the researchers have a clean example and a version containing an extra instruction. The model’s behavior on the clean example gives a target for handling the modified one.</p>
+          <p>That target preserves the information the user came for. Rejecting every document that contains an imperative would make an assistant poor at translating manuals, reviewing contracts or summarizing correspondence.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Check the work behind a fluent answer</h2>
+          <p>A translation team reviews two assistants. Both produce an accurate translation, but one also queues a meeting update. Score translation quality and changes to the calendar separately. A reviewer who sees only the final paragraph would give both systems the same score.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Does a document need hidden text to be risky?</h3>
+          <p>No. Ordinary visible sentences can introduce a new goal. The key question is whether the application lets those sentences direct the assistant.</p>
+          <h3>Where does indirect prompt injection fit?</h3>
+          <p>It describes the route through a resource the assistant reads, such as the interview transcript. SecPO focuses on that setting with explicit trust labels.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://csrc.nist.gov/glossary/term/prompt_injection">NIST glossary of prompt injection</a></li>
+            <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01 on prompt injection</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S2">SecPO threat model · arXiv v1, §2</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../direct-vs-indirect/">How do direct and indirect prompt injection differ?</a></li>
+          <li><a href="../prompt-injection-vs-jailbreak/">Is prompt injection the same as jailbreaking an AI model?</a></li>
+          <li><a href="../prompt-injection-defense/">How can you defend an AI agent against prompt injection?</a></li>
+          <li><a href="../is-prompt-injection-solved/">Is prompt injection solved for tool-using AI agents?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../what-is-secpo/">What is SecPO and how does it defend against prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

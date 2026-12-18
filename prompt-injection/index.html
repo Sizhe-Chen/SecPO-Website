@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Injection Guide for AI Agents | SecPO</title>
+  <meta name="description" content="Learn what prompt injection is, how SecPO protects AI agents, and how to interpret attack success and utility. Explore 25 questions and the arXiv paper.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prompt Injection Guide for AI Agents | SecPO">
+  <meta property="og:description" content="Learn what prompt injection is, how SecPO protects AI agents, and how to interpret attack success and utility. Explore 25 questions and the arXiv paper.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Prompt Injection Guide for AI Agents | SecPO",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+      "description": "Learn what prompt injection is, how SecPO protects AI agents, and how to interpret attack success and utility. Explore 25 questions and the arXiv paper.",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 25,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "What is prompt injection in a large language model?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How do direct and indirect prompt injection differ?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Is prompt injection the same as jailbreaking an AI model?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "How can you defend an AI agent against prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Is prompt injection solved for tool-using AI agents?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "What is SecPO and how does it defend against prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "How does SecPO differ from DPO for prompt injection defense?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-dpo/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "How does SecPO compare with SecAlign and Meta-SecAlign?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "How does adversarial training help defend against prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "name": "Why does SecPO use a clean reference for prompt injection defense?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "name": "How does AgentDojo test prompt injection in AI agents?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "name": "What does ASR@800 mean in prompt injection evaluations?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "name": "Does SecPO preserve an AI agent’s ability to complete everyday tasks?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "name": "How do you evaluate a prompt injection defense against adaptive attacks?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "name": "How much does SecPO reduce prompt injection attack success?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "name": "How can email assistants resist indirect prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "name": "How can browser agents defend against visual prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "name": "Does retrieval-augmented generation prevent prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "name": "How should an AI agent handle prompt injection in tool outputs?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "name": "How does least privilege limit the impact of prompt injection?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 21,
+            "name": "Which SecPO checkpoint should I use for a prompt injection study?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 22,
+            "name": "How do I format trusted instructions and untrusted data for SecPO?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 23,
+            "name": "What is in the SecPO training dataset, and how can I reuse it?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 24,
+            "name": "How does 8-bit quantization affect SecPO speed and security?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 25,
+            "name": "How can I verify SecPO results from the published files?",
+            "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/reproduce-results/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <header class="guide-intro">
+        <div>
+          <p class="meta"><mark>Research guide</mark> · 25 questions</p>
+          <h1>Prompt injection<br> in AI agents</h1>
+          <p class="answer">An agent should read a meeting invitation and tell you when it starts. Should it change your calendar, too? The answer depends on who asked.</p>
+          <p>Explore how SecPO trains models to follow trusted instructions when emails, webpages and tool results contain competing requests.</p>
+          <p><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">Read the SecPO paper on prompt injection defense (arXiv PDF)</a></p>
+        </div>
+        <div class="guide-art"><img src="../assets/letter-study.webp" width="1536" height="1024" alt="A magnifying glass over an open letter."></div>
+      </header>
+      <nav class="jump" aria-label="Guide topics"><a href="#basics">Prompt injection basics</a><a href="#method">How SecPO works</a><a href="#evaluation">How to read the results</a><a href="#agents">Defenses for AI agents</a><a href="#deployment">Using the research</a></nav>
+      <section class="topic" id="basics">
+        <div><p class="meta">Part 01</p><h2>Prompt injection basics</h2><p>Identify who gave an instruction and which actions the user authorized.</p></div>
+        <ol start="1">
+          <li><a href="what-is-prompt-injection/">What is prompt injection in a large language model?</a></li>
+          <li><a href="direct-vs-indirect/">How do direct and indirect prompt injection differ?</a></li>
+          <li><a href="prompt-injection-vs-jailbreak/">Is prompt injection the same as jailbreaking an AI model?</a></li>
+          <li><a href="prompt-injection-defense/">How can you defend an AI agent against prompt injection?</a></li>
+          <li><a href="is-prompt-injection-solved/">Is prompt injection solved for tool-using AI agents?</a></li>
+        </ol>
+      </section>
+      <section class="topic" id="method">
+        <div><p class="meta">Part 02</p><h2>How SecPO works</h2><p>Follow a training example from the clean reference to the defended model.</p></div>
+        <ol start="6">
+          <li><a href="what-is-secpo/">What is SecPO and how does it defend against prompt injection?</a></li>
+          <li><a href="secpo-vs-dpo/">How does SecPO differ from DPO for prompt injection defense?</a></li>
+          <li><a href="secpo-vs-secalign/">How does SecPO compare with SecAlign and Meta-SecAlign?</a></li>
+          <li><a href="adversarial-training/">How does adversarial training help defend against prompt injection?</a></li>
+          <li><a href="clean-reference/">Why does SecPO use a clean reference for prompt injection defense?</a></li>
+        </ol>
+      </section>
+      <section class="topic" id="evaluation">
+        <div><p class="meta">Part 03</p><h2>How to read the results</h2><p>Compare attack success, task completion and the evidence behind each number.</p></div>
+        <ol start="11">
+          <li><a href="agentdojo/">How does AgentDojo test prompt injection in AI agents?</a></li>
+          <li><a href="asr-at-800/">What does ASR@800 mean in prompt injection evaluations?</a></li>
+          <li><a href="benign-utility/">Does SecPO preserve an AI agent’s ability to complete everyday tasks?</a></li>
+          <li><a href="adaptive-evaluation/">How do you evaluate a prompt injection defense against adaptive attacks?</a></li>
+          <li><a href="secpo-results/">How much does SecPO reduce prompt injection attack success?</a></li>
+        </ol>
+      </section>
+      <section class="topic" id="agents">
+        <div><p class="meta">Part 04</p><h2>Defenses for AI agents</h2><p>Apply trust boundaries to mail, web browsing, retrieval and tool use.</p></div>
+        <ol start="16">
+          <li><a href="email-assistants/">How can email assistants resist indirect prompt injection?</a></li>
+          <li><a href="web-agents/">How can browser agents defend against visual prompt injection?</a></li>
+          <li><a href="retrieval-augmented-generation/">Does retrieval-augmented generation prevent prompt injection?</a></li>
+          <li><a href="tool-outputs/">How should an AI agent handle prompt injection in tool outputs?</a></li>
+          <li><a href="least-privilege/">How does least privilege limit the impact of prompt injection?</a></li>
+        </ol>
+      </section>
+      <section class="topic" id="deployment">
+        <div><p class="meta">Part 05</p><h2>Using the research</h2><p>Choose a checkpoint, format inputs and check the reported measurements.</p></div>
+        <ol start="21">
+          <li><a href="secpo-models/">Which SecPO checkpoint should I use for a prompt injection study?</a></li>
+          <li><a href="message-roles/">How do I format trusted instructions and untrusted data for SecPO?</a></li>
+          <li><a href="training-data/">What is in the SecPO training dataset, and how can I reuse it?</a></li>
+          <li><a href="quantization/">How does 8-bit quantization affect SecPO speed and security?</a></li>
+          <li><a href="reproduce-results/">How can I verify SecPO results from the published files?</a></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

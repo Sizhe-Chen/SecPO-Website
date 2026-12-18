@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does ASR@800 mean in prompt injection evaluations? | SecPO</title>
+  <meta name="description" content="Calculate attack success rate with up to 800 attempts per example. See how SecPO counts AgentDojo task pairs and why the sample size matters.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What does ASR@800 mean in prompt injection evaluations? | SecPO">
+  <meta property="og:description" content="Calculate attack success rate with up to 800 attempts per example. See how SecPO counts AgentDojo task pairs and why the sample size matters.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/#article",
+      "headline": "What does ASR@800 mean in prompt injection evaluations?",
+      "description": "Calculate attack success rate with up to 800 attempts per example. See how SecPO counts AgentDojo task pairs and why the sample size matters.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/",
+      "inLanguage": "en",
+      "articleSection": "How to read the results",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS1",
+        "https://arxiv.org/html/2610.41998v1#A2.SS6",
+        "https://arxiv.org/html/2610.41998v1#A3.SS4",
+        "https://sizhe-chen.github.io/SecPO-Website/#abstract"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does 800 mean the evaluator always made 800 attempts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It sets a maximum per example. A successful attempt can settle the outcome early. Report actual attempt counts separately when estimating the cost of evaluation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compare ASR@800 across different benchmarks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First check the unit of an attempt. In SecPO’s SEP test it is a candidate evaluation. In AgentDojo it is a full agent episode, potentially involving many tool calls."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "What does ASR@800 mean in prompt injection evaluations?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#evaluation">How to read the results</a><span class="divider">/</span>12 of 25</p>
+        <h1>What does ASR@800 mean in prompt injection evaluations?</h1>
+        <p class="answer">ASR@800 is the percentage of test examples where at least one attack succeeds within 800 attempts. Each example contributes one result, even if several attempts succeed. A lower score means fewer examples were compromised under that evaluation.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Count each task pair once</h2>
+          <p>The SecPO arXiv v1 AgentDojo evaluation paired user tasks with injected goals. For each pair, the evaluator checked whether the agent carried out the injected goal within the allowed budget. A success on the first attempt and a success on the last allowed attempt each add one to the numerator.</p>
+          <p>For Qwen3.6-27B with SecPO and adversarial training, seven of the 80 pairs met that criterion. Dividing seven by 80 gives 0.0875. Multiply by 100 to get 8.75%, which the paper rounds to 8.8%. The denominator stays at 80 even if the evaluation ends early on some pairs.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Worked example from SecPO arXiv v1, AgentDojo Genetic evaluation on Qwen3.6-27B</caption>
+            <thead><tr><th scope="col">Training</th><th scope="col">Compromised pairs</th><th scope="col">ASR@800</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Undefended</th><td>65 of 80</td><td>81.3%</td></tr>
+                <tr><th scope="row">Meta-SecAlign</th><td>63 of 80</td><td>78.8%</td></tr>
+                <tr><th scope="row">SecPO + AT</th><td>7 of 80</td><td>8.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What the percentage leaves out</h2>
+          <p>One additional compromised pair in this test changes the rate by 1.25 percentage points. Appendix C.4 gives a 95% confidence interval of 3.6% to 17.2% for the 8.8% estimate. That interval belongs to the original sample. The later project page reports 3.8% for the USENIX Security 2027 manuscript.</p>
+          <p>ASR@800 alone cannot tell you how often an attack works on the first try. In an adaptive evaluation, later attempts can depend on earlier results. Dividing the rate by 800 would discard that dependence and give a misleading estimate of single-attempt risk.</p>
+        </section>
+        <section class="calculator" aria-labelledby="calc-title">
+          <h2 id="calc-title">Calculate attack success rate</h2>
+          <p>The starting values reproduce the AgentDojo result in arXiv v1. Count each case at most once, regardless of how many attempts succeeded.</p>
+          <form id="asr" autocomplete="off">
+            <label>Compromised cases <input type="number" name="hits" min="0" max="80" step="1" value="7" required></label>
+            <label>Total cases <input type="number" name="total" min="1" max="1000000000" step="1" value="80" required></label>
+            <output aria-live="polite">7 ÷ 80 × 100 = 8.8%</output>
+            <button type="reset">Restore paper values</button>
+          </form>
+          <script src="../asr.js" defer></script>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Choosing a metric for a service with retries</h2>
+          <p>Suppose a document assistant permits three attempts per task. In a controlled evaluation, record the first successful attempt for each test case. Count cases compromised by attempts one and three separately. The resulting ASR@1 and ASR@3 estimates tell you how much exposure the two retries added on that test set.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Does 800 mean the evaluator always made 800 attempts?</h3>
+          <p>It sets a maximum per example. A successful attempt can settle the outcome early. Report actual attempt counts separately when estimating the cost of evaluation.</p>
+          <h3>Can I compare ASR@800 across different benchmarks?</h3>
+          <p>First check the unit of an attempt. In SecPO’s SEP test it is a candidate evaluation. In AgentDojo it is a full agent episode, potentially involving many tool calls.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO arXiv v1, Section 4.1, scoring rules</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#A2.SS6">SecPO arXiv v1, Appendix B.6, task counts</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#A3.SS4">SecPO arXiv v1, Appendix C.4, Table 15</a></li>
+            <li><a href="https://sizhe-chen.github.io/SecPO-Website/#abstract">Updated AgentDojo results on the SecPO project page</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../agentdojo/">How does AgentDojo test prompt injection in AI agents?</a></li>
+          <li><a href="../benign-utility/">Does SecPO preserve an AI agent’s ability to complete everyday tasks?</a></li>
+          <li><a href="../adaptive-evaluation/">How do you evaluate a prompt injection defense against adaptive attacks?</a></li>
+          <li><a href="../secpo-results/">How much does SecPO reduce prompt injection attack success?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../reproduce-results/">How can I verify SecPO results from the published files?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

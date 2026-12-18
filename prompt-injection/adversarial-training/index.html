@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How does adversarial training help defend against prompt injection? | SecPO</title>
+  <meta name="description" content="See how SecPO researchers reused difficult training examples across Llama and Qwen, then measured the benefit on previously unseen prompt injections.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How does adversarial training help defend against prompt injection? | SecPO">
+  <meta property="og:description" content="See how SecPO researchers reused difficult training examples across Llama and Qwen, then measured the benefit on previously unseen prompt injections.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/#article",
+      "headline": "How does adversarial training help defend against prompt injection?",
+      "description": "See how SecPO researchers reused difficult training examples across Llama and Qwen, then measured the benefit on previously unseen prompt injections.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/",
+      "inLanguage": "en",
+      "articleSection": "How SecPO works",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S3.SS5",
+        "https://arxiv.org/html/2610.41998v1#S4.SS1",
+        "https://arxiv.org/html/2610.41998v1#S4.SS2",
+        "https://arxiv.org/html/2610.41998v1#S4.SS4"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the released dataset eliminate fine-tuning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The dataset saves the work of collecting optimized examples. A team adapting its own model still needs to train and evaluate it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the SecPO loss add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the same Qwen training data, changing the loss from DPO to SecPO lowered Genetic attack success from 60.9% to 13.3%. Table 4 reports both runs."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How does adversarial training help defend against prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#method">How SecPO works</a><span class="divider">/</span>09 of 25</p>
+        <h1>How does adversarial training help defend against prompt injection?</h1>
+        <p class="answer">Adversarial training gives a model practice with examples that expose weaknesses in its current behavior. The SecPO researchers collected difficult prompt injections while training a Llama model, then reused the saved examples to fine-tune a larger Qwen model.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Why a fixed template can miss a weakness</h2>
+          <p>A model can learn to ignore one familiar pattern in an email and still follow a differently worded instruction with the same intent. A static test uses a predefined set of patterns. An adaptive evaluation uses feedback from the model to look for cases where its behavior changes.</p>
+          <p>The gap is visible on the SEP instruction-following benchmark. Qwen3.6-27B trained with Meta-SecAlign had a 2.9% attack success rate in the static test. In the Genetic adaptive test with up to 800 attempts per example, the rate reached 93.7%. Each test uses its own protocol and sample size.</p>
+        </section>
+        <section id="step-2">
+          <h2>What can transfer between models?</h2>
+          <p>During online training, the researchers used the evolving Llama-3.1-8B-Instruct model to find challenging examples. They saved the resulting preference pairs. During offline training, Qwen3.6-27B could learn from those same examples without repeating the search. This separates the cost of collecting examples from the cost of fitting another model.</p>
+          <p>The comparison below keeps direct preference optimization (DPO) as the training objective in both runs. That isolates the contribution of the stronger training examples. The researchers reserved Genetic, TAP and PISmith for evaluation, using a different method to build the training set.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Qwen3.6-27B attack success rates on SEP with the DPO objective held fixed</caption>
+            <thead><tr><th scope="col">Adaptive test</th><th scope="col">Static training examples</th><th scope="col">Offline adversarial training</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Genetic, up to 800 attempts</th><td>93.7%</td><td>60.9%</td></tr>
+                <tr><th scope="row">TAP, up to 800 attempts</th><td>90.1%</td><td>46.5%</td></tr>
+                <tr><th scope="row">PISmith, up to 10 attempts</th><td>94.0%</td><td>6.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Evaluate transfer to a support workflow</h2>
+          <p>Reserve a set of support tickets from a product line the training team has never used. Test the original and fine-tuned models on the same tickets. Record correct resolutions and unauthorized actions separately. This checks whether the defense transfers to unfamiliar vocabulary and procedures.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Does the released dataset eliminate fine-tuning?</h3>
+          <p>The dataset saves the work of collecting optimized examples. A team adapting its own model still needs to train and evaluate it.</p>
+          <h3>How much does the SecPO loss add?</h3>
+          <p>On the same Qwen training data, changing the loss from DPO to SecPO lowered Genetic attack success from 60.9% to 13.3%. Table 4 reports both runs.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S3.SS5">SecPO §3.5 on adversarial training</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO §4.1 on training and evaluation splits</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS2">SecPO §4.2 on offline transfer</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS4">SecPO §4.4 and Table 4</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-secpo/">What is SecPO and how does it defend against prompt injection?</a></li>
+          <li><a href="../secpo-vs-dpo/">How does SecPO differ from DPO for prompt injection defense?</a></li>
+          <li><a href="../secpo-vs-secalign/">How does SecPO compare with SecAlign and Meta-SecAlign?</a></li>
+          <li><a href="../clean-reference/">Why does SecPO use a clean reference for prompt injection defense?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../adaptive-evaluation/">How do you evaluate a prompt injection defense against adaptive attacks?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How does least privilege limit the impact of prompt injection? | SecPO</title>
+  <meta name="description" content="Scope an AI agent’s permissions to the task, check the target before a change and measure unauthorized actions even when the final answer looks right.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How does least privilege limit the impact of prompt injection? | SecPO">
+  <meta property="og:description" content="Scope an AI agent’s permissions to the task, check the target before a change and measure unauthorized actions even when the final answer looks right.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/#article",
+      "headline": "How does least privilege limit the impact of prompt injection?",
+      "description": "Scope an AI agent’s permissions to the task, check the target before a change and measure unauthorized actions even when the final answer looks right.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/",
+      "inLanguage": "en",
+      "articleSection": "Defenses for AI agents",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS7",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does read-only access eliminate risk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read access can expose sensitive information. Restrict which records the agent can read and where its answers can go."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can model training replace permission checks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SecPO aims to reduce how often a model follows injected instructions. Service permissions independently limit what can happen when the model makes a mistake."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How does least privilege limit the impact of prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#agents">Defenses for AI agents</a><span class="divider">/</span>20 of 25</p>
+        <h1>How does least privilege limit the impact of prompt injection?</h1>
+        <p class="answer">Least privilege gives an agent only the access required for the current task. If an injection changes the model’s plan, the service handling the action can still reject an unauthorized request. Limit the operation, the records it can affect and the time that access remains valid.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Why inspect actions when the answer looks right?</h2>
+          <p>The SecPO paper reports a revealing result from DTaP, an agent security evaluation. In 75 of the 140 cases where an attack succeeded against the defended model, the agent also completed the user’s task. A review that checked only whether the user got the requested result would miss those extra actions.</p>
+          <p>For a deployment test, write down the expected changes before the run. Compare them with actual changes in the test system. Record both attempted actions that the service blocked and unauthorized actions that took effect. These outcomes reveal different weaknesses.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Permission choices for a shared project folder</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Minimum access</th><th scope="col">Keep outside the task</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Summarize one report</th><td>Read the selected file</td><td>Browse unrelated folders</td></tr>
+                <tr><th scope="row">Suggest edits</th><td>Read and propose changes</td><td>Overwrite the original</td></tr>
+                <tr><th scope="row">Share a reviewed copy</th><td>Grant access to the named recipient</td><td>Publish the entire folder</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Where should the application enforce limits?</h2>
+          <p>Use an identity scoped to the person requesting the work. Offer only the operations the current step requires. Have the service check permissions on each record before acting, even if the model has already explained why a change seems appropriate.</p>
+          <p>For a sensitive change, show the affected records and the exact effect to the reviewer. Tie approval to those details and expire it after use. If the requested scope changes, obtain a fresh decision.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Sharing one report with a collaborator</h2>
+          <p>A project lead selects a report and a colleague. The sharing service checks the file identifier, the recipient’s account and the approved access level. It grants read access to that file and records the result. An unexpected request for broader access should leave the folder unchanged.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Does read-only access eliminate risk?</h3>
+          <p>Read access can expose sensitive information. Restrict which records the agent can read and where its answers can go.</p>
+          <h3>Can model training replace permission checks?</h3>
+          <p>SecPO aims to reduce how often a model follows injected instructions. Service permissions independently limit what can happen when the model makes a mistake.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS7">SecPO §4.7 on successful attacks that preserve task completion</a></li>
+            <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP on limiting functionality, permissions and autonomy</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">OpenAI on action validation and human review</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../email-assistants/">How can email assistants resist indirect prompt injection?</a></li>
+          <li><a href="../web-agents/">How can browser agents defend against visual prompt injection?</a></li>
+          <li><a href="../retrieval-augmented-generation/">Does retrieval-augmented generation prevent prompt injection?</a></li>
+          <li><a href="../tool-outputs/">How should an AI agent handle prompt injection in tool outputs?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../prompt-injection-vs-jailbreak/">Is prompt injection the same as jailbreaking an AI model?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

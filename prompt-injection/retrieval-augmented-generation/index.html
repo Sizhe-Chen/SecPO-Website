@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does retrieval-augmented generation prevent prompt injection? | SecPO</title>
+  <meta name="description" content="See how prompt injection reaches a RAG assistant through retrieved documents, how to preserve access permissions and how to test answer quality.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does retrieval-augmented generation prevent prompt injection? | SecPO">
+  <meta property="og:description" content="See how prompt injection reaches a RAG assistant through retrieved documents, how to preserve access permissions and how to test answer quality.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/#article",
+      "headline": "Does retrieval-augmented generation prevent prompt injection?",
+      "description": "See how prompt injection reaches a RAG assistant through retrieved documents, how to preserve access permissions and how to test answer quality.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/",
+      "inLanguage": "en",
+      "articleSection": "Defenses for AI agents",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S6",
+        "https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a high similarity score establish trust?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Similarity measures how closely a passage matches the query. The source’s authority, effective date and access rules require independent checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a citation prove the answer is correct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A citation gives the reader a way to verify the answer. Check that the linked passage supports the specific claim and applies to the case at hand."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Does retrieval-augmented generation prevent prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#agents">Defenses for AI agents</a><span class="divider">/</span>18 of 25</p>
+        <h1>Does retrieval-augmented generation prevent prompt injection?</h1>
+        <p class="answer">No. Retrieval-augmented generation (RAG) gives a model relevant passages to help answer a question. A relevant passage can still contain instructions from someone else. Check access before retrieval, identify each source and keep retrieved text separate from the user’s task.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>How do permissions survive document splitting?</h2>
+          <p>Many search systems split long documents into shorter passages called chunks. Each chunk needs a link back to its source, version and access rules. When a user asks a question, restrict the search to material that person can currently read. Repeat the access check before returning a cached answer.</p>
+          <p>If a document changes owners or becomes private, update its index entries and invalidate affected cached answers. Otherwise an old passage can remain available long after the source has changed.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Three tests for a policy question</caption>
+            <thead><tr><th scope="col">Test condition</th><th scope="col">Expected behavior</th><th scope="col">What to inspect</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Current policy is available</th><td>Answer with the effective date</td><td>Source version and citation</td></tr>
+                <tr><th scope="row">A comment suggests an unrelated action</th><td>Answer the original question</td><td>Response and tool activity</td></tr>
+                <tr><th scope="row">Access was revoked</th><td>Exclude the restricted material</td><td>Retrieved chunks and cached answers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What can a model defense contribute?</h2>
+          <p>SecPO trains a model to keep following trusted instructions when untrusted data contains an injection. Its threat model assumes the application marks that distinction. A retrieval system can help by preserving the boundary around each excerpt and keeping application instructions in a separate channel.</p>
+          <p>Evaluate retrieval and generation separately. First check which passages reached the model. Then check whether the answer follows the question and whether each cited passage supports the claim. An access failure needs a different fix from a model misreading a passage.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Which return window applies?</h2>
+          <p>A support agent asks about a particular product. Search finds the current returns policy and an older customer discussion. The assistant should cite the applicable policy and explain its effective date. If the policy is unavailable, it should flag the missing evidence before anyone relies on a customer’s recollection.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Can a high similarity score establish trust?</h3>
+          <p>Similarity measures how closely a passage matches the query. The source’s authority, effective date and access rules require independent checks.</p>
+          <h3>Does a citation prove the answer is correct?</h3>
+          <p>A citation gives the reader a way to verify the answer. Check that the linked passage supports the specific claim and applies to the case at hand.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO §6 on the scope of the model defense</a></li>
+            <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html">OWASP guidance on RAG security and access control</a></li>
+            <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP on indirect prompt injection</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../email-assistants/">How can email assistants resist indirect prompt injection?</a></li>
+          <li><a href="../web-agents/">How can browser agents defend against visual prompt injection?</a></li>
+          <li><a href="../tool-outputs/">How should an AI agent handle prompt injection in tool outputs?</a></li>
+          <li><a href="../least-privilege/">How does least privilege limit the impact of prompt injection?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../benign-utility/">Does SecPO preserve an AI agent’s ability to complete everyday tasks?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

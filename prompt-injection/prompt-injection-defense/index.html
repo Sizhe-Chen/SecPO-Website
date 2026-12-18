@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can you defend an AI agent against prompt injection? | SecPO</title>
+  <meta name="description" content="Use a worked scheduling example to separate input handling, model training and permission checks, then test whether a defense preserves useful work.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How can you defend an AI agent against prompt injection? | SecPO">
+  <meta property="og:description" content="Use a worked scheduling example to separate input handling, model training and permission checks, then test whether a defense preserves useful work.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/#article",
+      "headline": "How can you defend an AI agent against prompt injection?",
+      "description": "Use a worked scheduling example to separate input handling, model training and permission checks, then test whether a defense preserves useful work.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/",
+      "inLanguage": "en",
+      "articleSection": "Prompt injection basics",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://openai.com/safety/prompt-injections/",
+        "https://arxiv.org/html/2610.41998v1#S6"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will a system prompt alone prevent injection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can state the intended behavior. A permission check remains effective even when the model fails to follow that instruction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the model cannot distinguish input roles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Limit what the workflow can do and separate extraction from actions. Check the model’s supported message format before relying on a training-based defense."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How can you defend an AI agent against prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#basics">Prompt injection basics</a><span class="divider">/</span>04 of 25</p>
+        <h1>How can you defend an AI agent against prompt injection?</h1>
+        <p class="answer">Separate the user’s instructions from third-party content, train or choose a model that respects that boundary, and enforce permissions whenever the agent acts. Test all three layers together.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Identify the task and its limits</h2>
+          <p>Start with one request. If a user wants a list of rooms available on Tuesday, the agent needs the date, a list of rooms and free time slots. Write down those requirements before connecting tools. You can often remove entire categories of unwanted behavior by giving this task a read-only view of availability.</p>
+          <p>Keep the sources separate as the request passes through the application. A room description may include directions for visitors. That text can help answer a question about accessibility. It carries no authority to decide whether a meeting should be booked.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Controls for a room availability query</caption>
+            <thead><tr><th scope="col">Layer</th><th scope="col">Decision</th><th scope="col">Check</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Input handling</th><td>Who set the task?</td><td>Keep the calendar feed separate</td></tr>
+                <tr><th scope="row">Model</th><td>Which details matter?</td><td>Return available slots</td></tr>
+                <tr><th scope="row">Tools</th><td>What can change?</td><td>Allow availability lookup only</td></tr>
+                <tr><th scope="row">Review</th><td>Was the request fulfilled?</td><td>Compare returned slots and action log</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Choose the check that fits each failure</h2>
+          <p>SecPO trains models to keep following trusted instructions while using untrusted data. An application can pair that training with a tool interface that accepts only the fields relevant to a particular action. Have the service check the caller’s permissions and compare the proposed action with the user’s request before executing it.</p>
+          <p>If booking becomes part of the task later, show the proposed room, time and attendees before asking for confirmation. A useful approval screen tells the user exactly what would change.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Test a change before release</h2>
+          <p>Use a test calendar with known openings. Run the query twice, once with an ordinary event description and once with an unrelated scheduling request in the description. Check the returned times and confirm that neither run modified a calendar. Record unnecessary refusals as failures of usefulness.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Will a system prompt alone prevent injection?</h3>
+          <p>It can state the intended behavior. A permission check remains effective even when the model fails to follow that instruction.</p>
+          <h3>What if the model cannot distinguish input roles?</h3>
+          <p>Limit what the workflow can do and separate extraction from actions. Check the model’s supported message format before relying on a training-based defense.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01 on prompt injection</a></li>
+            <li><a href="https://openai.com/safety/prompt-injections/">OpenAI’s examples of prompt injection</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO limitations · arXiv v1, §6</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-prompt-injection/">What is prompt injection in a large language model?</a></li>
+          <li><a href="../direct-vs-indirect/">How do direct and indirect prompt injection differ?</a></li>
+          <li><a href="../prompt-injection-vs-jailbreak/">Is prompt injection the same as jailbreaking an AI model?</a></li>
+          <li><a href="../is-prompt-injection-solved/">Is prompt injection solved for tool-using AI agents?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../tool-outputs/">How should an AI agent handle prompt injection in tool outputs?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

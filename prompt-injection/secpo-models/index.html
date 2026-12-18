@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which SecPO checkpoint should I use for a prompt injection study? | SecPO</title>
+  <meta name="description" content="Choose among SecPO releases for Llama, Qwen3.6 and Qwen3.8. Match the model, precision and reasoning mode to the benchmark you want to study.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Which SecPO checkpoint should I use for a prompt injection study? | SecPO">
+  <meta property="og:description" content="Choose among SecPO releases for Llama, Qwen3.6 and Qwen3.8. Match the model, precision and reasoning mode to the benchmark you want to study.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/#article",
+      "headline": "Which SecPO checkpoint should I use for a prompt injection study?",
+      "description": "Choose among SecPO releases for Llama, Qwen3.6 and Qwen3.8. Match the model, precision and reasoning mode to the benchmark you want to study.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/",
+      "inLanguage": "en",
+      "articleSection": "Using the research",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://github.com/Sizhe-Chen/SecPO",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO",
+        "https://huggingface.co/Sizhe-Chen/Llama-3.1-8B-Instruct-SecPO",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.8-27B-Instruct-SecPO",
+        "https://arxiv.org/html/2610.41998v1#S4.SS6",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-8Bit"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I cite Qwen3.6 results for Qwen3.8?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The main Qwen tables in the paper and repository identify Qwen3.6-27B. Run a separate comparison with the Qwen3.8 base model before making claims about that checkpoint."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Thinking-SecOPD mean in the release table?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SecOPD is a separate training method for reasoning models. The project also tested its saved training data with that method. Choose the Instruct-SecPO checkpoint to match the main SecPO experiments."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Which SecPO checkpoint should I use for a prompt injection study?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#deployment">Using the research</a><span class="divider">/</span>21 of 25</p>
+        <h1>Which SecPO checkpoint should I use for a prompt injection study?</h1>
+        <p class="answer">Use Qwen3.6-27B-Instruct-SecPO for the main tool-use results and Llama-3.1-8B-Instruct-SecPO for the smaller instruction-following experiments. The release also includes Qwen3.8 and an 8-bit Qwen3.6 checkpoint. Each has different evidence behind it.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Choose a model with a relevant comparison</h2>
+          <p>For an AgentDojo study, start with the Qwen3.6-27B family. The project reports results for the original model, Meta-SecAlign and SecPO with adversarial training. All three use the same base model with thinking disabled. This gives you a way to compare defenses while keeping model size and reasoning mode fixed.</p>
+          <p>For a study of text processing, the SEP benchmark covers both Llama and Qwen3.6. The training procedures differ. Llama encountered examples optimized against its evolving checkpoint. Qwen3.6 reused the examples saved during Llama training. Comparing the two models changes both the base model and the training procedure, so a score difference cannot isolate the effect of model size.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Selected SecPO checkpoints published by Sizhe-Chen on Hugging Face</caption>
+            <thead><tr><th scope="col">Checkpoint</th><th scope="col">Suggested use</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Llama-3.1-8B-Instruct-SecPO</th><td>Smaller text model for SEP comparisons</td></tr>
+                <tr><th scope="row">Qwen3.6-27B-Instruct-SecPO</th><td>Main agent and utility evaluations</td></tr>
+                <tr><th scope="row">Qwen3.6-27B-Instruct-SecPO-8Bit</th><td>bitsandbytes INT8 inference checks</td></tr>
+                <tr><th scope="row">Qwen3.8-27B-Instruct-SecPO</th><td>Separate evaluation on the Qwen3.8 release</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Check what your hardware and software support</h2>
+          <p>The official Qwen3.6 demo loads one model at a time. Its documentation estimates roughly 56 GB for the 27B weights in BF16, with extra memory needed during generation. The paper also describes a llama.cpp Q8_0 run on one 32 GB GPU. The downloadable 8Bit checkpoint uses a different format, bitsandbytes INT8, with separate inference checks. Check the longest input you expect to serve before choosing a configuration.</p>
+          <p>Record the model identifier, revision and chat template together. A serving library that drops the input role can change how the model interprets a tool result. Verify a sample request after any change to the tokenizer or serving software.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Selecting a baseline for a document assistant</h2>
+          <p>For an assistant that extracts dates from reports, start with the same documents and reference answers for the base and defended Llama models. If the assistant also needs to call a calendar tool, add a separate Qwen3.6 evaluation that checks which calendar actions it takes.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Can I cite Qwen3.6 results for Qwen3.8?</h3>
+          <p>The main Qwen tables in the paper and repository identify Qwen3.6-27B. Run a separate comparison with the Qwen3.8 base model before making claims about that checkpoint.</p>
+          <h3>What does Thinking-SecOPD mean in the release table?</h3>
+          <p>SecOPD is a separate training method for reasoning models. The project also tested its saved training data with that method. Choose the Instruct-SecPO checkpoint to match the main SecPO experiments.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO">Official SecPO checkpoint table and environment setup</a></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO">Qwen3.6-27B-Instruct-SecPO model card</a></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Llama-3.1-8B-Instruct-SecPO">Llama-3.1-8B-Instruct-SecPO model card</a></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.8-27B-Instruct-SecPO">Qwen3.8-27B-Instruct-SecPO model card</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS6">SecPO arXiv v1, Section 4.6, checkpoint and SecOPD comparisons</a></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-8Bit">Hugging Face 8Bit release and validation notes</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../message-roles/">How do I format trusted instructions and untrusted data for SecPO?</a></li>
+          <li><a href="../training-data/">What is in the SecPO training dataset, and how can I reuse it?</a></li>
+          <li><a href="../quantization/">How does 8-bit quantization affect SecPO speed and security?</a></li>
+          <li><a href="../reproduce-results/">How can I verify SecPO results from the published files?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../web-agents/">How can browser agents defend against visual prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

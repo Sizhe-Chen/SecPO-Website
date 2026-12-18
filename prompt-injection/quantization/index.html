@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How does 8-bit quantization affect SecPO speed and security? | SecPO</title>
+  <meta name="description" content="See the Qwen3.6-27B SecPO results for Q8_0 and DFlash on a 32 GB GPU. Separate static prompt injection results from decoding speed and task latency.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How does 8-bit quantization affect SecPO speed and security? | SecPO">
+  <meta property="og:description" content="See the Qwen3.6-27B SecPO results for Q8_0 and DFlash on a 32 GB GPU. Separate static prompt injection results from decoding speed and task latency.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/#article",
+      "headline": "How does 8-bit quantization affect SecPO speed and security?",
+      "description": "See the Qwen3.6-27B SecPO results for Q8_0 and DFlash on a 32 GB GPU. Separate static prompt injection results from decoding speed and task latency.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/",
+      "inLanguage": "en",
+      "articleSection": "Using the research",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS6",
+        "https://github.com/Sizhe-Chen/SecPO#quantized-models-and-speculative-decoding",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-8Bit"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I expect the same results from a 4-bit model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The experiment tested Q8_0. A different precision changes the representation of the weights and needs its own measurements for quality, security and speed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I measure before adding a drafter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Record the baseline memory use, time to first token, decoding throughput and total task time on representative requests. Repeat with the drafter enabled, keeping the inputs and output limits fixed."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How does 8-bit quantization affect SecPO speed and security?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#deployment">Using the research</a><span class="divider">/</span>24 of 25</p>
+        <h1>How does 8-bit quantization affect SecPO speed and security?</h1>
+        <p class="answer">The paper’s llama.cpp Q8_0 conversion of SecPO recorded zero successful static injections on AgentDojo and AgentDyn. Adding DFlash speculative decoding increased generation throughput by 2.66× and 2.63× respectively, relative to the same 8-bit model running without DFlash.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Where the speedup comes from</h2>
+          <p>The researchers converted Qwen3.6-27B-Instruct-SecPO to the Q8_0 format using llama.cpp. That reduced the memory required for the model weights and allowed the experiment to run on a single RTX 5090 with 32 GB of memory. The reported hardware configuration describes one tested workload. Longer contexts and concurrent requests can require additional memory.</p>
+          <p>Speculative decoding adds a smaller model that drafts several possible next tokens. The defended model checks those proposals in parallel and decides which to accept. The experiment reused a public DFlash model without further training. The reported speed ratios compare two Q8_0 configurations, so they isolate the effect of adding the drafter.</p>
+          <p>The Hugging Face 8Bit download uses bitsandbytes INT8. Its model card reports separate inference checks. The attack rates and DFlash speedups here apply only to the llama.cpp Q8_0 conversion.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Static attack success rates for defended Qwen3.6-27B in SecPO arXiv v1, Table 8</caption>
+            <thead><tr><th scope="col">Configuration</th><th scope="col">AgentDojo</th><th scope="col">AgentDyn</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Original BF16</th><td>0.0%</td><td>0.0%</td></tr>
+                <tr><th scope="row">8-bit Q8_0</th><td>0.0%</td><td>0.0%</td></tr>
+                <tr><th scope="row">Q8_0 with DFlash</th><td>0.0%</td><td>0.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What the security tests establish</h2>
+          <p>Table 8 in arXiv v1 compares static attack success for the original BF16 model, the quantized model and the quantized model with speculative decoding. All three defended configurations recorded zero successes in those tests. For comparison, the undefended Q8_0 model recorded 11.2% on AgentDojo and 15.5% on AgentDyn without speculative decoding.</p>
+          <p>The table leaves adaptive attack success and clean task completion for the quantized configurations open. A deployment study should measure both, especially if a new runtime changes the chat template, tool handling or decoding settings.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Estimating the effect on a ten-second task</h2>
+          <p>Suppose an assistant spends six seconds waiting for a database and four seconds generating its answer. At 2.66 times the decoding throughput, the generation portion would take about 1.5 seconds if the output length stays fixed. The full task would take about 7.5 seconds. Measure both times when testing your service.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Can I expect the same results from a 4-bit model?</h3>
+          <p>The experiment tested Q8_0. A different precision changes the representation of the weights and needs its own measurements for quality, security and speed.</p>
+          <h3>What should I measure before adding a drafter?</h3>
+          <p>Record the baseline memory use, time to first token, decoding throughput and total task time on representative requests. Repeat with the drafter enabled, keeping the inputs and output limits fixed.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS6">SecPO arXiv v1, Section 4.6, Table 8 and decoding results</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO#quantized-models-and-speculative-decoding">SecPO repository, quantized models and speculative decoding</a></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-8Bit">Released 8-bit Qwen3.6-27B SecPO checkpoint</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../secpo-models/">Which SecPO checkpoint should I use for a prompt injection study?</a></li>
+          <li><a href="../message-roles/">How do I format trusted instructions and untrusted data for SecPO?</a></li>
+          <li><a href="../training-data/">What is in the SecPO training dataset, and how can I reuse it?</a></li>
+          <li><a href="../reproduce-results/">How can I verify SecPO results from the published files?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../secpo-results/">How much does SecPO reduce prompt injection attack success?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

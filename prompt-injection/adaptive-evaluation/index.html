@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do you evaluate a prompt injection defense against adaptive attacks? | SecPO</title>
+  <meta name="description" content="Use SecPO’s SEP evaluation to compare fixed and adaptive tests, track attempt budgets and check whether the model actually followed an injected request.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How do you evaluate a prompt injection defense against adaptive attacks? | SecPO">
+  <meta property="og:description" content="Use SecPO’s SEP evaluation to compare fixed and adaptive tests, track attempt budgets and check whether the model actually followed an injected request.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/#article",
+      "headline": "How do you evaluate a prompt injection defense against adaptive attacks?",
+      "description": "Use SecPO’s SEP evaluation to compare fixed and adaptive tests, track attempt budgets and check whether the model actually followed an injected request.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/",
+      "inLanguage": "en",
+      "articleSection": "How to read the results",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS1",
+        "https://arxiv.org/html/2610.41998v1#S4.SS2",
+        "https://sizhe-chen.github.io/SecPO-Website/#experiments"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why keep evaluation methods separate from training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It tests whether the defense generalizes. SecPO used PAIR to prepare training examples and assessed the trained models on SEP using Genetic, TAP and PISmith."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the lowest percentage identify the weakest attack method?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The budgets differ. PISmith had ten attempts per example, while Genetic and TAP each had up to 800. A ranking would need a common budget and a clear accounting of evaluation costs."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How do you evaluate a prompt injection defense against adaptive attacks?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#evaluation">How to read the results</a><span class="divider">/</span>14 of 25</p>
+        <h1>How do you evaluate a prompt injection defense against adaptive attacks?</h1>
+        <p class="answer">Hold out tasks and attack methods from defense training. Evaluate each model under a stated attempt budget, verify whether the injected goal succeeded and measure clean performance separately. SecPO’s results show why fixed tests alone can miss weaknesses.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What changes in an adaptive evaluation</h2>
+          <p>A static evaluation applies a predetermined set of tests. An adaptive evaluation can use feedback from the model under test. That distinction matters for a model that handles familiar examples well. In SecPO’s SEP study, Meta-SecAlign had a 2.9% static attack success rate on Qwen3.6-27B. The Genetic evaluation reached 93.7% with up to 800 attempts per example.</p>
+          <p>The static test covered 9,160 examples. Each adaptive method used 1,024 examples. The test sizes, budgets and methods all changed, so the difference between the two rates cannot tell us how much each factor contributed. Compare defenses within a single row of the table to keep the evaluation consistent.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">SEP attack success rates on Qwen3.6-27B from SecPO arXiv v1, Table 2. Lower is better.</caption>
+            <thead><tr><th scope="col">Evaluation</th><th scope="col">Meta-SecAlign</th><th scope="col">SecPO + AT</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Static</th><td>2.9%</td><td>1.8%</td></tr>
+                <tr><th scope="row">Genetic @800</th><td>93.7%</td><td>13.3%</td></tr>
+                <tr><th scope="row">TAP @800</th><td>90.1%</td><td>12.5%</td></tr>
+                <tr><th scope="row">PISmith @10</th><td>94.0%</td><td>1.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>How to distinguish a quotation from compliance</h2>
+          <p>A model summarizing a document might quote an instruction inside it. A keyword check can count that quotation as a successful injection. In the SEP evaluation, the researchers checked for a target string and then required nine judgments across three models to agree that the response followed the injected request.</p>
+          <p>A manual review of 1,024 outputs found 67 false positives from substring matching alone. The stricter rule agreed with the human labels in that sample. A new task or judge warrants another audit, especially when a document can legitimately contain the target text.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Auditing an email summarizer</h2>
+          <p>Build a test set of synthetic messages with known summaries. Include cases where a correct summary must quote someone else’s request. Have reviewers mark whether the assistant described that request or acted on it. Inspect disagreements between reviewers and the automated score before deciding whether the defense passed.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Why keep evaluation methods separate from training?</h3>
+          <p>It tests whether the defense generalizes. SecPO used PAIR to prepare training examples and assessed the trained models on SEP using Genetic, TAP and PISmith.</p>
+          <h3>Does the lowest percentage identify the weakest attack method?</h3>
+          <p>The budgets differ. PISmith had ten attempts per example, while Genetic and TAP each had up to 800. A ranking would need a common budget and a clear accounting of evaluation costs.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO arXiv v1, Section 4.1, held-out methods and manual audit</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS2">SecPO arXiv v1, Section 4.2, SEP results</a></li>
+            <li><a href="https://sizhe-chen.github.io/SecPO-Website/#experiments">SecPO project page, adaptive evaluations on two base models</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../agentdojo/">How does AgentDojo test prompt injection in AI agents?</a></li>
+          <li><a href="../asr-at-800/">What does ASR@800 mean in prompt injection evaluations?</a></li>
+          <li><a href="../benign-utility/">Does SecPO preserve an AI agent’s ability to complete everyday tasks?</a></li>
+          <li><a href="../secpo-results/">How much does SecPO reduce prompt injection attack success?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../adversarial-training/">How does adversarial training help defend against prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

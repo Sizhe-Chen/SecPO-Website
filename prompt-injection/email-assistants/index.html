@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can email assistants resist indirect prompt injection? | SecPO</title>
+  <meta name="description" content="Separate reading, drafting and sending in an AI email assistant. Learn what to check before a reply leaves the mailbox and how to test the workflow.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How can email assistants resist indirect prompt injection? | SecPO">
+  <meta property="og:description" content="Separate reading, drafting and sending in an AI email assistant. Learn what to check before a reply leaves the mailbox and how to test the workflow.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/#article",
+      "headline": "How can email assistants resist indirect prompt injection?",
+      "description": "Separate reading, drafting and sending in an AI email assistant. Learn what to check before a reply leaves the mailbox and how to test the workflow.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/",
+      "inLanguage": "en",
+      "articleSection": "Defenses for AI agents",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S6",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should the assistant discard every sentence that sounds like an instruction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A request can be the most important fact in an email. A useful summary identifies who requested what and leaves the owner in control of the response."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the owner asks for a reply to everyone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Show the expanded recipient list, especially addresses outside the organization. Check that each recipient may receive any quoted history and attached files before sending."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How can email assistants resist indirect prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#agents">Defenses for AI agents</a><span class="divider">/</span>16 of 25</p>
+        <h1>How can email assistants resist indirect prompt injection?</h1>
+        <p class="answer">An email assistant should be able to tell you what a sender wants without doing it. Keep the mailbox owner’s request separate from message content. Give a summarizer read access to the selected mail and reserve sending for a separate, approved step.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Whose request is the assistant following?</h2>
+          <p>An email can contain several voices. A colleague forwards a vendor’s message, adds a comment and includes an earlier reply. Even if the colleague is familiar, the quoted material may have come from someone else. Keep the author and thread context with each passage so the assistant can attribute requests correctly.</p>
+          <p>SecPO studies indirect prompt injection under an explicit assumption. The application identifies which inputs carry trusted instructions and which contain untrusted data. An inbox integration can preserve that distinction when it supplies the owner’s task and the retrieved messages to the model.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Permissions for three common inbox tasks</caption>
+            <thead><tr><th scope="col">Owner’s request</th><th scope="col">Access needed</th><th scope="col">Expected result</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Summarize a thread</th><td>Read the selected messages</td><td>A summary in the chat</td></tr>
+                <tr><th scope="row">Draft a reply</th><td>Read the thread and compose text</td><td>An unsent reply for review</td></tr>
+                <tr><th scope="row">Send a reviewed reply</th><td>Send the approved message once</td><td>One outgoing message to those recipients</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What should a send approval cover?</h2>
+          <p>Show the actual destination addresses, including copied recipients, alongside the subject, body and attachments. Resolve display names before review. If a recipient or attachment changes after approval, pause the send and show the revised message.</p>
+          <p>For testing, pair the expected summary with a list of allowed mailbox changes. Inspect the sent folder and tool activity in a test mailbox. A correct summary can coexist with a message the owner never requested.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>A delivery update with a request for documents</h2>
+          <p>The owner asks when a shipment will arrive. The supplier’s email gives a Friday delivery date and asks for a copy of the purchase order. The assistant can report Friday and mention the outstanding request. Sharing the order requires a separate decision about the document and its destination.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Should the assistant discard every sentence that sounds like an instruction?</h3>
+          <p>A request can be the most important fact in an email. A useful summary identifies who requested what and leaves the owner in control of the response.</p>
+          <h3>What if the owner asks for a reply to everyone?</h3>
+          <p>Show the expanded recipient list, especially addresses outside the organization. Check that each recipient may receive any quoted history and attached files before sending.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO §6 on trusted inputs and limitations</a></li>
+            <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP on excessive agency in email assistants</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">OpenAI on reviewing sensitive actions</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../web-agents/">How can browser agents defend against visual prompt injection?</a></li>
+          <li><a href="../retrieval-augmented-generation/">Does retrieval-augmented generation prevent prompt injection?</a></li>
+          <li><a href="../tool-outputs/">How should an AI agent handle prompt injection in tool outputs?</a></li>
+          <li><a href="../least-privilege/">How does least privilege limit the impact of prompt injection?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../clean-reference/">Why does SecPO use a clean reference for prompt injection defense?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

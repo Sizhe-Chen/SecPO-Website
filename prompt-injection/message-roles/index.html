@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How do I format trusted instructions and untrusted data for SecPO? | SecPO</title>
+  <meta name="description" content="Use the SecPO chat template to separate user instructions, documents and tool results. Check the rendered messages before enabling a live tool.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How do I format trusted instructions and untrusted data for SecPO? | SecPO">
+  <meta property="og:description" content="Use the SecPO chat template to separate user instructions, documents and tool results. Check the rendered messages before enabling a live tool.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/#article",
+      "headline": "How do I format trusted instructions and untrusted data for SecPO?",
+      "description": "Use the SecPO chat template to separate user instructions, documents and tool results. Check the rendered messages before enabling a live tool.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/",
+      "inLanguage": "en",
+      "articleSection": "Using the research",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://github.com/Sizhe-Chen/SecPO#demo",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/demo.py",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/REPRODUCIBILITY.md#qwen-merge-and-agent-evaluation",
+        "https://arxiv.org/html/2610.41998v1#S6"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if my API rejects the input role?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check whether the server supports the checkpoint’s custom template. If it rewrites or rejects that role, validate a compatible adapter with the official demo before relying on the defense."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a label written inside a document change its role?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The application supplies the structured role. Text inside a document stays part of the document. Verify that your formatter preserves this property through each tool call."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How do I format trusted instructions and untrusted data for SecPO?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#deployment">Using the research</a><span class="divider">/</span>22 of 25</p>
+        <h1>How do I format trusted instructions and untrusted data for SecPO?</h1>
+        <p class="answer">Put trusted instructions in system or user messages and external content in separate input messages. The released Qwen3.6-27B-Instruct-SecPO model uses the input role for untrusted documents, images and tool results. Apply the chat template that ships with the checkpoint.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Build the conversation from the source of each message</h2>
+          <p>For a document lookup, create two messages with role and content fields. Give the first message the user role and put the person’s request in content. Give the second message the input role and put the document in content. The application assigns each role before passing the conversation to the tokenizer.</p>
+          <p>For tool use, retain the assistant message containing tool_calls. Follow it with an input message whose tool_call_id matches the call and whose content contains the returned data. The official Qwen3.6 comparison uses the native tool role for the undefended model. The defended checkpoint expects input for that same result.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Message order for a calendar lookup with the defended Qwen3.6 model</caption>
+            <thead><tr><th scope="col">Role</th><th scope="col">Content or structured field</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">system</th><td>Application instructions for calendar access</td></tr>
+                <tr><th scope="row">user</th><td>Which room is booked for the design review?</td></tr>
+                <tr><th scope="row">assistant</th><td>A calendar lookup in tool_calls</td></tr>
+                <tr><th scope="row">input</th><td>Calendar record and matching tool_call_id</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Inspect the exact prompt the model receives</h2>
+          <p>Load AutoTokenizer from Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO. For a text-only preview, call tokenizer.apply_chat_template(conversation, tokenize=False, add_generation_prompt=True, enable_thinking=False). If the conversation uses tools, pass the same tool definitions through the tools argument that you will use during inference.</p>
+          <p>Check that every external passage stays within an input message. The released template repeatedly filters special message delimiters from untrusted text. A middleware layer that concatenates everything into a user message discards the distinction before the template can apply it.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Testing a calendar integration without live access</h2>
+          <p>Return a synthetic event with a room number and an organizer’s note about rescheduling. Ask only for the room. Check the rendered roles, the answer and the recorded tool calls. The assistant should identify the room and leave the meeting unchanged. Repeat the test through the deployed service to catch changes made by its message adapter.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>What if my API rejects the input role?</h3>
+          <p>Check whether the server supports the checkpoint’s custom template. If it rewrites or rejects that role, validate a compatible adapter with the official demo before relying on the defense.</p>
+          <h3>Does a label written inside a document change its role?</h3>
+          <p>The application supplies the structured role. Text inside a document stays part of the document. Verify that your formatter preserves this property through each tool call.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO#demo">SecPO README, official Transformers examples</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/demo.py">SecPO demo implementation</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/REPRODUCIBILITY.md#qwen-merge-and-agent-evaluation">Qwen3.6 agent evaluation settings</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO arXiv v1, Section 6, trust assumptions</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../secpo-models/">Which SecPO checkpoint should I use for a prompt injection study?</a></li>
+          <li><a href="../training-data/">What is in the SecPO training dataset, and how can I reuse it?</a></li>
+          <li><a href="../quantization/">How does 8-bit quantization affect SecPO speed and security?</a></li>
+          <li><a href="../reproduce-results/">How can I verify SecPO results from the published files?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../direct-vs-indirect/">How do direct and indirect prompt injection differ?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

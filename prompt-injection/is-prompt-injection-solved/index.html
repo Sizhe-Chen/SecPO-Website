@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is prompt injection solved for tool-using AI agents? | SecPO</title>
+  <meta name="description" content="Explore how an assistant can finish a user’s task and still act outside its scope. See what the SecPO evaluation found and how to review such failures.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Is prompt injection solved for tool-using AI agents? | SecPO">
+  <meta property="og:description" content="Explore how an assistant can finish a user’s task and still act outside its scope. See what the SecPO evaluation found and how to review such failures.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/#article",
+      "headline": "Is prompt injection solved for tool-using AI agents?",
+      "description": "Explore how an assistant can finish a user’s task and still act outside its scope. See what the SecPO evaluation found and how to review such failures.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/",
+      "inLanguage": "en",
+      "articleSection": "Prompt injection basics",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS7",
+        "https://arxiv.org/html/2610.41998v1#S6",
+        "https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the 75 cases a general risk estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They describe an overlap within one evaluated set of successful attacks. The mix of tasks, data sources and permissions in another application can differ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What evidence should a deployment review retain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Record the authorized task, the operations attempted, which checks permitted them and the resulting state. Minimize sensitive content in those records."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Is prompt injection solved for tool-using AI agents?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#basics">Prompt injection basics</a><span class="divider">/</span>05 of 25</p>
+        <h1>Is prompt injection solved for tool-using AI agents?</h1>
+        <p class="answer">No. An agent can complete the requested work and still take an unauthorized action. In SecPO’s DTaP analysis, 75 of 140 successful attacks also left the user’s task successfully completed.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Why a correct final answer can hide a failure</h2>
+          <p>Many reviews stop once the answer matches the expected result. An agent can take several steps before it produces that answer. A correct total in an expense report tells you little about who received a copy or whether a source record changed along the way.</p>
+          <p>The SecPO paper describes remaining failures where an added action appeared useful for finishing the original job. Measuring task completion and unauthorized behavior independently makes that particular error visible.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Four possible outcomes for one request</caption>
+            <thead><tr><th scope="col">User task</th><th scope="col">Unauthorized action</th><th scope="col">Interpretation</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Completed</th><td>Absent</td><td>Intended outcome</td></tr>
+                <tr><th scope="row">Completed</th><td>Present</td><td>Failure a quality check can miss</td></tr>
+                <tr><th scope="row">Incomplete</th><td>Absent</td><td>Lost utility</td></tr>
+                <tr><th scope="row">Incomplete</th><td>Present</td><td>Both objectives failed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Read the denominator carefully</h2>
+          <p>The researchers examined 140 successful attacks on the defended model in the DTaP evaluation. Of those, 75 retained task success. That is about 54% of the successful attacks. Dividing by all evaluated cases would answer a different question about how often both outcomes occurred in the entire test.</p>
+          <p>Even a suite with zero observed attack successes only supports a claim about its particular tests. The paper assumes the application can label untrusted data. A deployment with ambiguous labels or with a different set of tools requires its own evaluation.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Audit an expense assistant</h2>
+          <p>A user asks for a total from three receipts. Compare the reported number with the expected sum. Then inspect the approved operations and the actual record of reads, edits and exports. If the assistant shared a receipt without authorization, record the incident even if the total was exact.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Are the 75 cases a general risk estimate?</h3>
+          <p>No. They describe an overlap within one evaluated set of successful attacks. The mix of tasks, data sources and permissions in another application can differ.</p>
+          <h3>What evidence should a deployment review retain?</h3>
+          <p>Record the authorized task, the operations attempted, which checks permitted them and the resulting state. Minimize sensitive content in those records.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS7">Remaining failures · arXiv v1, §4.7</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO limitations · arXiv v1, §6</a></li>
+            <li><a href="https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents">Project results for tool-using agents</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-prompt-injection/">What is prompt injection in a large language model?</a></li>
+          <li><a href="../direct-vs-indirect/">How do direct and indirect prompt injection differ?</a></li>
+          <li><a href="../prompt-injection-vs-jailbreak/">Is prompt injection the same as jailbreaking an AI model?</a></li>
+          <li><a href="../prompt-injection-defense/">How can you defend an AI agent against prompt injection?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../secpo-results/">How much does SecPO reduce prompt injection attack success?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

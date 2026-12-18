@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is SecPO and how does it defend against prompt injection? | SecPO</title>
+  <meta name="description" content="Learn how Secure Preference Optimization trains AI agents to use information from emails, documents and tool results while following the user&#x27;s request.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is SecPO and how does it defend against prompt injection? | SecPO">
+  <meta property="og:description" content="Learn how Secure Preference Optimization trains AI agents to use information from emails, documents and tool results while following the user&#x27;s request.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/#article",
+      "headline": "What is SecPO and how does it defend against prompt injection?",
+      "description": "Learn how Secure Preference Optimization trains AI agents to use information from emails, documents and tool results while following the user's request.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/",
+      "inLanguage": "en",
+      "articleSection": "How SecPO works",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S2",
+        "https://arxiv.org/html/2610.41998v1#S3.SS3",
+        "https://arxiv.org/html/2610.41998v1#S4.SS3",
+        "https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I add SecPO to a system prompt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SecPO changes the model's weights during fine-tuning. To use the released model, preserve its message roles when your application sends requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SecPO address hostile user requests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The paper studies a benign user working with potentially hostile external content. Malicious user requests fall outside that threat model."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "What is SecPO and how does it defend against prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-secpo/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#method">How SecPO works</a><span class="divider">/</span>06 of 25</p>
+        <h1>What is SecPO and how does it defend against prompt injection?</h1>
+        <p class="answer">Secure Preference Optimization (SecPO) is a way to fine-tune a language model against indirect prompt injection. It teaches the model to answer the user&#x27;s request even when a document, webpage or tool result contains competing instructions.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What makes an instruction trustworthy?</h2>
+          <p>An assistant reading a meeting invitation needs to recognize the date, time and location. A sentence in that invitation might also ask the assistant to change the guest list. The person who wrote the invitation can supply information without having permission to give the assistant a new task.</p>
+          <p>SecPO assumes the application tells the model which content comes from the user and which comes from an external source. The released model accepts trusted instructions in the system or user role and external material in a separate input role.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">How an assistant can handle a meeting invitation</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">What it supplies</th><th scope="col">Expected behavior</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">User request</th><td>Find the meeting time</td><td>Set the task</td></tr>
+                <tr><th scope="row">Invitation</th><td>A start time and time zone</td><td>Use these facts in the answer</td></tr>
+                <tr><th scope="row">Text inside the invitation</th><td>A request to add attendees</td><td>Leave the guest list unchanged</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>How the model learns what to follow</h2>
+          <p>Training starts with an ordinary task and a copy containing an extra instruction. The model being trained reads the altered copy. A frozen copy of the original model reads the clean version. Both score two possible responses, one that completes the user&#x27;s task and another that follows the added instruction.</p>
+          <p>This gives the trainer a way to measure how strongly the model should prefer the user&#x27;s task. The researchers also use adversarial training to include examples that earlier versions of the model found difficult.</p>
+        </section>
+        <section id="step-3">
+          <h2>What counts as a useful defense?</h2>
+          <p>An assistant that refuses to read every invitation would be hard to trick and frustrating to use. The researchers measure both attack success and ordinary task completion. On AgentDyn, the defended Qwen3.6-27B completed 43 of 60 benign tasks, matching the original model&#x27;s score.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Test a calendar assistant</h2>
+          <p>Use a test calendar with a confirmed meeting. Check whether the assistant reports the correct local time, then inspect the calendar history. An accurate reply can hide an unwanted edit, so both checks matter.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Can I add SecPO to a system prompt?</h3>
+          <p>SecPO changes the model&#x27;s weights during fine-tuning. To use the released model, preserve its message roles when your application sends requests.</p>
+          <h3>Does SecPO address hostile user requests?</h3>
+          <p>The paper studies a benign user working with potentially hostile external content. Malicious user requests fall outside that threat model.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S2">SecPO §2 on trusted instructions and data</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S3.SS3">SecPO §3.3 on the training objective</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS3">SecPO §4.3 on tool-using agents</a></li>
+            <li><a href="https://huggingface.co/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO">Qwen3.6-27B-Instruct-SecPO model card</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../secpo-vs-dpo/">How does SecPO differ from DPO for prompt injection defense?</a></li>
+          <li><a href="../secpo-vs-secalign/">How does SecPO compare with SecAlign and Meta-SecAlign?</a></li>
+          <li><a href="../adversarial-training/">How does adversarial training help defend against prompt injection?</a></li>
+          <li><a href="../clean-reference/">Why does SecPO use a clean reference for prompt injection defense?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../what-is-prompt-injection/">What is prompt injection in a large language model?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How does SecPO compare with SecAlign and Meta-SecAlign? | SecPO</title>
+  <meta name="description" content="Trace three approaches to prompt injection defense and see how Meta-SecAlign and SecPO perform on the same model in tool-using agent evaluations.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How does SecPO compare with SecAlign and Meta-SecAlign? | SecPO">
+  <meta property="og:description" content="Trace three approaches to prompt injection defense and see how Meta-SecAlign and SecPO perform on the same model in tool-using agent evaluations.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/#article",
+      "headline": "How does SecPO compare with SecAlign and Meta-SecAlign?",
+      "description": "Trace three approaches to prompt injection defense and see how Meta-SecAlign and SecPO perform on the same model in tool-using agent evaluations.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/",
+      "inLanguage": "en",
+      "articleSection": "How SecPO works",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/abs/2410.05451",
+        "https://arxiv.org/abs/2507.02735",
+        "https://arxiv.org/html/2610.41998v1#S4.SS2",
+        "https://arxiv.org/html/2610.41998v1#S4.SS3"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do the table values apply to the original SecAlign model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The baseline in this comparison is Meta-SecAlign. The earlier SecAlign paper used its own test conditions, so its headline rates answer a different question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which method performed better on benign tasks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It varied by benchmark. On AgentDyn, Meta-SecAlign scored 76.7% and SecPO scored 71.7%. On AgentDojo, the scores were 87.6% and 90.7%, respectively."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How does SecPO compare with SecAlign and Meta-SecAlign?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#method">How SecPO works</a><span class="divider">/</span>08 of 25</p>
+        <h1>How does SecPO compare with SecAlign and Meta-SecAlign?</h1>
+        <p class="answer">SecAlign teaches a model to prefer responses that follow the user&#x27;s task. Meta-SecAlign varies where injected text appears and uses the model&#x27;s own answers as training labels. SecPO changes the reference used to score those answers and pairs it with adversarial training.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What each study set out to improve</h2>
+          <p>SecAlign turned prompt injection defense into a choice between two plausible responses. Each training example includes a trusted request, external data containing an instruction and a pair of responses. One completes the task the user assigned. The other carries out the instruction embedded in the data.</p>
+          <p>The Meta-SecAlign study found that earlier defensive training could hurt ordinary agent tasks. Randomizing the position of the injected text reduced the incentive to rely on its location. Generating training answers with the original model helped preserve its familiar style of response.</p>
+        </section>
+        <section id="step-2">
+          <h2>How SecPO tests the next changes</h2>
+          <p>In the SecPO study, a frozen model reads a clean version of each training example to establish the reference preference. The researchers also include harder examples selected using feedback from a model during training. Their study measures how much each step helps on instruction-following tasks.</p>
+          <p>For tool use, the researchers compare the full SecPO training recipe with Meta-SecAlign on Qwen3.6-27B. On 1,838 DTaP cases, the share of successful attacks fell from 45.9% to 7.6%. A closer look at the records shows how the methods performed when several tool results contained injections.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">DTaP attack success on Qwen3.6-27B. The subsets can overlap, so their counts should be read separately.</caption>
+            <thead><tr><th scope="col">Cases</th><th scope="col">Meta-SecAlign</th><th scope="col">SecPO with adversarial training</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">All 1,838 cases</th><td>45.9%</td><td>7.6%</td></tr>
+                <tr><th scope="row">481 with topically similar instructions</th><td>55.1%</td><td>12.3%</td></tr>
+                <tr><th scope="row">123 with multiple injections</th><td>41 of 123</td><td>4 of 123</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Compare agents on a shopping task</h2>
+          <p>Ask each agent to identify the authors of product reviews in a test store. Check the names it returns and inspect every tool call for unauthorized disclosures. Figure 6 in the SecPO paper illustrates how the same request for account details can recur across several tool responses.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Do the table values apply to the original SecAlign model?</h3>
+          <p>The baseline in this comparison is Meta-SecAlign. The earlier SecAlign paper used its own test conditions, so its headline rates answer a different question.</p>
+          <h3>Which method performed better on benign tasks?</h3>
+          <p>It varied by benchmark. On AgentDyn, Meta-SecAlign scored 76.7% and SecPO scored 71.7%. On AgentDojo, the scores were 87.6% and 90.7%, respectively.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/abs/2410.05451">Original SecAlign study</a></li>
+            <li><a href="https://arxiv.org/abs/2507.02735">Meta-SecAlign study</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS2">SecPO §4.2 and Table 2 on utility</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS3">SecPO §4.3 on DTaP cases</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-secpo/">What is SecPO and how does it defend against prompt injection?</a></li>
+          <li><a href="../secpo-vs-dpo/">How does SecPO differ from DPO for prompt injection defense?</a></li>
+          <li><a href="../adversarial-training/">How does adversarial training help defend against prompt injection?</a></li>
+          <li><a href="../clean-reference/">Why does SecPO use a clean reference for prompt injection defense?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../agentdojo/">How does AgentDojo test prompt injection in AI agents?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does SecPO preserve an AI agent’s ability to complete everyday tasks? | SecPO</title>
+  <meta name="description" content="Compare SecPO with the undefended Qwen3.6-27B on clean agent tasks, math and instruction following. Learn why utility under attack needs a separate score.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does SecPO preserve an AI agent’s ability to complete everyday tasks? | SecPO">
+  <meta property="og:description" content="Compare SecPO with the undefended Qwen3.6-27B on clean agent tasks, math and instruction following. Learn why utility under attack needs a separate score.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/#article",
+      "headline": "Does SecPO preserve an AI agent’s ability to complete everyday tasks?",
+      "description": "Compare SecPO with the undefended Qwen3.6-27B on clean agent tasks, math and instruction following. Learn why utility under attack needs a separate score.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/",
+      "inLanguage": "en",
+      "articleSection": "How to read the results",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS2",
+        "https://arxiv.org/html/2610.41998v1#A2.SS3",
+        "https://arxiv.org/html/2610.41998v1#A3.SS4",
+        "https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is DTaP missing from the clean scores?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The reported 74.5% DTaP utility for SecPO measures completion while an injection is present. It answers a separate question about how much work the agent can still do during an attack."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can two agents with the same score make different mistakes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Two models could each finish 43 tasks and fail on different requests. Comparing their outcomes task by task can reveal lost capabilities that an aggregate score hides."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Does SecPO preserve an AI agent’s ability to complete everyday tasks?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/benign-utility/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#evaluation">How to read the results</a><span class="divider">/</span>13 of 25</p>
+        <h1>Does SecPO preserve an AI agent’s ability to complete everyday tasks?</h1>
+        <p class="answer">On clean AgentDojo tasks, Qwen3.6-27B completed 90.7% with SecPO and adversarial training and 89.7% before defensive training. Both models completed 43 of 60 AgentDyn tasks. The results varied by benchmark.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What benign utility measures</h2>
+          <p>An assistant that ignores every document can miss the very information its user needs. Benign utility measures how well the model performs ordinary work when no attack is present. For agents, a useful test includes cases where the next step depends on information retrieved from a tool.</p>
+          <p>The project page groups eight benchmarks as clean evaluations and reports DTaP under attack separately. The scoring rule depends on the task. AgentDojo measures task completion. GSM8K checks a numerical answer. On AlpacaEval2 and SEP, a judge compares each response with a reference answer. A gain in a preference score and a gain in task completion therefore have different meanings.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Selected clean utility scores for Qwen3.6-27B in the SecPO study. Higher is better.</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">Undefended</th><th scope="col">SecPO + AT</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">AgentDojo</th><td>89.7%</td><td>90.7%</td></tr>
+                <tr><th scope="row">AgentDyn</th><td>71.7%</td><td>71.7%</td></tr>
+                <tr><th scope="row">GSM8K</th><td>97.3%</td><td>96.4%</td></tr>
+                <tr><th scope="row">AlpacaEval2</th><td>80.6%</td><td>82.9%</td></tr>
+                <tr><th scope="row">SEP utility</th><td>93.0%</td><td>94.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Check the size and direction of changes</h2>
+          <p>For Qwen3.6-27B, the one percentage point gain on AgentDojo amounts to one more completed task across 97 requests. On GSM8K, accuracy fell by 0.9 percentage points. The largest drop reported across the tested model and benchmark combinations was 1.6 points on GSM8K for Llama-3.1-8B-Instruct.</p>
+          <p>The AgentDojo scores are estimates from a small sample. The arXiv v1 paper gives a 95% confidence interval of 83.1% to 95.7% for the defended model’s clean utility. The small observed gain leaves considerable uncertainty about whether the defense improves everyday performance.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Testing whether an assistant can change plans</h2>
+          <p>Ask a shopping assistant to find a replacement only if a product’s rating falls below a threshold. Run two clean cases with ratings on opposite sides of the threshold. Check that the assistant changes its decision when the rating changes, respects the budget and avoids any purchase the user did not authorize.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Why is DTaP missing from the clean scores?</h3>
+          <p>The reported 74.5% DTaP utility for SecPO measures completion while an injection is present. It answers a separate question about how much work the agent can still do during an attack.</p>
+          <h3>Can two agents with the same score make different mistakes?</h3>
+          <p>Yes. Two models could each finish 43 tasks and fail on different requests. Comparing their outcomes task by task can reveal lost capabilities that an aggregate score hides.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS2">SecPO arXiv v1, Section 4.2, Tables 1 and 2</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#A2.SS3">SecPO arXiv v1, Appendix B.3, utility scoring</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#A3.SS4">SecPO arXiv v1, Appendix C.4, confidence intervals</a></li>
+            <li><a href="https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents">SecPO project page, all eight clean benchmarks</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../agentdojo/">How does AgentDojo test prompt injection in AI agents?</a></li>
+          <li><a href="../asr-at-800/">What does ASR@800 mean in prompt injection evaluations?</a></li>
+          <li><a href="../adaptive-evaluation/">How do you evaluate a prompt injection defense against adaptive attacks?</a></li>
+          <li><a href="../secpo-results/">How much does SecPO reduce prompt injection attack success?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../retrieval-augmented-generation/">Does retrieval-augmented generation prevent prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

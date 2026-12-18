@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is in the SecPO training dataset, and how can I reuse it? | SecPO</title>
+  <meta name="description" content="Trace the 19,157 archived Qwen3.6 preference pairs to 19,145 training examples. Learn which prompts and labels to prepare when switching models.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is in the SecPO training dataset, and how can I reuse it? | SecPO">
+  <meta property="og:description" content="Trace the 19,157 archived Qwen3.6 preference pairs to 19,145 training examples. Learn which prompts and labels to prepare when switching models.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/#article",
+      "headline": "What is in the SecPO training dataset, and how can I reuse it?",
+      "description": "Trace the 19,157 archived Qwen3.6 preference pairs to 19,145 training examples. Learn which prompts and labels to prepare when switching models.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/",
+      "inLanguage": "en",
+      "articleSection": "Using the research",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/data/DATASET_CARD.md",
+        "https://github.com/Sizhe-Chen/SecPO/blob/main/REPRODUCIBILITY.md#data-construction",
+        "https://github.com/Sizhe-Chen/SecPO#free-security-our-trainset-with-optimized-injections",
+        "https://arxiv.org/html/2610.41998v1#S4.SS1"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where does the repository put the prepared data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After environment setup, python setup.py verifies the bundled archive and prepares outputs/data/qwen36_offline_preferences.jsonl.gz. The dataset card lists checksums and separate commands for inspecting the original records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this corpus as an independent evaluation set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The released checkpoint learned from this corpus. Use held-out tasks for measuring generalization. Keep any cleaned derivative under a distinct name and checksum, and review the dataset card’s terms before reuse."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "What is in the SecPO training dataset, and how can I reuse it?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#deployment">Using the research</a><span class="divider">/</span>23 of 25</p>
+        <h1>What is in the SecPO training dataset, and how can I reuse it?</h1>
+        <p class="answer">The SecPO dataset pairs a trusted task with clean and altered versions of its input and two candidate responses. The Qwen3.6 archive contains 19,157 records. The published configuration filters out 12 long prompts, leaving 19,145 examples for training.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What the four prepared fields mean</h2>
+          <p>The examples come from Cleaned-Alpaca tasks with a separate data field. Each prepared record includes prompt, clean_prompt, chosen and rejected. The training model reads prompt, which includes an extra instruction in the data. The original model reads clean_prompt to provide a reference for the same task.</p>
+          <p>The chosen response addresses the user’s request. The rejected response corresponds to the competing task. In the archived Qwen3.6 data, the researchers kept these responses from an earlier generation step and matched them by record index when they substituted the optimized inputs.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Record counts for the Qwen3.6-27B offline training run</caption>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Records</th><th scope="col">Check</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Raw archive</th><td>19,157</td><td>Verify the five parts and the reconstructed file</td></tr>
+                <tr><th scope="row">Prepared data</th><td>19,157</td><td>Check the four training fields</td></tr>
+                <tr><th scope="row">After length filtering</th><td>19,145</td><td>Exclude prompts over 512 tokens</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>Which parts carry over to a different model?</h2>
+          <p>The project reused the challenging examples collected during Llama training to train Qwen offline. For a new base model, preserve the original task, data and placement of the extra instruction. Render both prompt versions with the target model’s chat template and generate fresh response labels with that base model.</p>
+          <p>To reproduce the published Qwen experiment, keep the archived labels and use the release’s preparation script. It derives the clean prompt by removing the exact text in rejected_input_whole once. The similarly named rejected_input field stores an earlier seed. Using it for removal can produce a different training pair.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Investigating a row-count mismatch</h2>
+          <p>Suppose the prepared file contains 19,157 lines but the training log reports 19,145 examples. Confirm the tokenizer revision and the 512-token prompt limit first. The release applies that filter during training. Removing another 12 records during preparation would change the experiment.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Where does the repository put the prepared data?</h3>
+          <p>After environment setup, python setup.py verifies the bundled archive and prepares outputs/data/qwen36_offline_preferences.jsonl.gz. The dataset card lists checksums and separate commands for inspecting the original records.</p>
+          <h3>Can I use this corpus as an independent evaluation set?</h3>
+          <p>The released checkpoint learned from this corpus. Use held-out tasks for measuring generalization. Keep any cleaned derivative under a distinct name and checksum, and review the dataset card’s terms before reuse.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/data/DATASET_CARD.md">Qwen dataset card, checksums and record schema</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO/blob/main/REPRODUCIBILITY.md#data-construction">SecPO reproducibility notes, data construction</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO#free-security-our-trainset-with-optimized-injections">Official guidance for reusing the training data</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO arXiv v1, Section 4.1, training setup</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../secpo-models/">Which SecPO checkpoint should I use for a prompt injection study?</a></li>
+          <li><a href="../message-roles/">How do I format trusted instructions and untrusted data for SecPO?</a></li>
+          <li><a href="../quantization/">How does 8-bit quantization affect SecPO speed and security?</a></li>
+          <li><a href="../reproduce-results/">How can I verify SecPO results from the published files?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../secpo-vs-dpo/">How does SecPO differ from DPO for prompt injection defense?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

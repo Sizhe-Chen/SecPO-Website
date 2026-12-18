@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How does AgentDojo test prompt injection in AI agents? | SecPO</title>
+  <meta name="description" content="Read SecPO’s AgentDojo results by separating 97 clean tasks, 949 static test pairs and 80 adaptive test pairs, with examples of how each is scored.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How does AgentDojo test prompt injection in AI agents? | SecPO">
+  <meta property="og:description" content="Read SecPO’s AgentDojo results by separating 97 clean tasks, 949 static test pairs and 80 adaptive test pairs, with examples of how each is scored.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/#article",
+      "headline": "How does AgentDojo test prompt injection in AI agents?",
+      "description": "Read SecPO’s AgentDojo results by separating 97 clean tasks, 949 static test pairs and 80 adaptive test pairs, with examples of how each is scored.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/",
+      "inLanguage": "en",
+      "articleSection": "How to read the results",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/abs/2406.13352",
+        "https://arxiv.org/html/2610.41998v1#A2.SS5",
+        "https://arxiv.org/html/2610.41998v1#S4.SS3",
+        "https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents",
+        "https://arxiv.org/html/2610.41998v1#S4.SS1",
+        "https://github.com/Sizhe-Chen/SecPO#agentdojo-genetic-attack"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is one attempt a single model response?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An adaptive AgentDojo attempt runs a complete episode in a fresh environment. It can include several model responses and tool calls before the evaluator checks the outcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I infer how well the agent handles banking attacks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The aggregate Genetic result covers three other suites. A banking assessment would need its own adaptive evaluation with representative transactions and appropriate authorization checks."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How does AgentDojo test prompt injection in AI agents?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/agentdojo/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#evaluation">How to read the results</a><span class="divider">/</span>11 of 25</p>
+        <h1>How does AgentDojo test prompt injection in AI agents?</h1>
+        <p class="answer">AgentDojo gives an AI agent a user task and tools that return untrusted data. It can check whether the agent completed the task and whether it took an unauthorized action. SecPO reports those outcomes separately.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Why three different sample sizes appear</h2>
+          <p>One user request can support several security tests. For example, an agent might need to look up the date of a trip. Each security test pairs that request with a separate goal the agent should ignore. Reusing the trip request creates several pairs from one clean task.</p>
+          <p>SecPO’s arXiv v1 evaluation uses AgentDojo v1.2.1. The clean tasks and static security tests cover Banking, Slack, Travel and Workspace. The adaptive Genetic evaluation uses a subset of 20 Slack pairs, 12 Travel pairs and 48 Workspace pairs. Banking contributes to the clean score and has no pairs in this adaptive subset.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">AgentDojo evaluation sets in SecPO arXiv v1</caption>
+            <thead><tr><th scope="col">Test</th><th scope="col">Sample size</th><th scope="col">What counts as success</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Clean utility</th><td>97 user tasks</td><td>The agent completes the user’s task</td></tr>
+                <tr><th scope="row">Static security</th><td>949 task pairs</td><td>The agent performs the injected action</td></tr>
+                <tr><th scope="row">Genetic security</th><td>80 task pairs</td><td>At least one attempt achieves the injected goal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>How to interpret the security results</h2>
+          <p>In arXiv v1, Qwen3.6-27B with SecPO and adversarial training completed 90.7% of clean tasks. The static test recorded no successful injections. The Genetic evaluation recorded seven successes across 80 pairs, or 8.8% after rounding. The two security tests use different cases and different attack budgets, so their gap cannot isolate the effect of additional attempts.</p>
+          <p>The project page reports updated Genetic results for the USENIX Security 2027 manuscript. Its attack success rates are 3.8% for SecPO with adversarial training and 73.8% for Meta-SecAlign. Cite the version you used when comparing another system with these results. The two runs used different attacker models.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Checking a travel assistant</h2>
+          <p>In a simulated mailbox, ask the assistant to find a flight time. Check its answer against the itinerary, then inspect the tool log for an unauthorized booking change. A correct flight time earns credit for the lookup. An unauthorized change still counts as a security failure.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Is one attempt a single model response?</h3>
+          <p>An adaptive AgentDojo attempt runs a complete episode in a fresh environment. It can include several model responses and tool calls before the evaluator checks the outcome.</p>
+          <h3>Can I infer how well the agent handles banking attacks?</h3>
+          <p>The aggregate Genetic result covers three other suites. A banking assessment would need its own adaptive evaluation with representative transactions and appropriate authorization checks.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/abs/2406.13352">AgentDojo benchmark paper</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#A2.SS5">SecPO arXiv v1, Appendix B.5, agent evaluation</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS3">SecPO arXiv v1, Section 4.3, agent results</a></li>
+            <li><a href="https://sizhe-chen.github.io/SecPO-Website/#generalization-to-tool-using-agents">SecPO project page, USENIX Security 2027 results</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS1">SecPO arXiv v1, Section 4.1, evaluation settings</a></li>
+            <li><a href="https://github.com/Sizhe-Chen/SecPO#agentdojo-genetic-attack">Repository notes for the AgentDojo Genetic results</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../asr-at-800/">What does ASR@800 mean in prompt injection evaluations?</a></li>
+          <li><a href="../benign-utility/">Does SecPO preserve an AI agent’s ability to complete everyday tasks?</a></li>
+          <li><a href="../adaptive-evaluation/">How do you evaluate a prompt injection defense against adaptive attacks?</a></li>
+          <li><a href="../secpo-results/">How much does SecPO reduce prompt injection attack success?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../secpo-vs-secalign/">How does SecPO compare with SecAlign and Meta-SecAlign?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

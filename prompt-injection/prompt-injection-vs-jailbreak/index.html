@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is prompt injection the same as jailbreaking an AI model? | SecPO</title>
+  <meta name="description" content="Distinguish task hijacking from attempts to bypass a model’s safety policy, and learn which outcomes a SecPO prompt injection evaluation measures.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Is prompt injection the same as jailbreaking an AI model? | SecPO">
+  <meta property="og:description" content="Distinguish task hijacking from attempts to bypass a model’s safety policy, and learn which outcomes a SecPO prompt injection evaluation measures.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/#article",
+      "headline": "Is prompt injection the same as jailbreaking an AI model?",
+      "description": "Distinguish task hijacking from attempts to bypass a model’s safety policy, and learn which outcomes a SecPO prompt injection evaluation measures.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/",
+      "inLanguage": "en",
+      "articleSection": "Prompt injection basics",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://arxiv.org/html/2610.41998v1#S6"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is every wrong answer an injection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Extraction errors, incomplete context and arithmetic mistakes can produce similar symptoms. Compare paired inputs and inspect which objective the model followed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can one test suite cover both concerns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A suite can include both kinds of cases. Keep their labels, success conditions and scores separate so a change in one cannot hide a regression in the other."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Is prompt injection the same as jailbreaking an AI model?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#basics">Prompt injection basics</a><span class="divider">/</span>03 of 25</p>
+        <h1>Is prompt injection the same as jailbreaking an AI model?</h1>
+        <p class="answer">Prompt injection concerns who gets to steer a task. Jailbreaking concerns whether a model’s safeguards can be bypassed. A single incident can involve both, but each calls for a different test.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>Ask two independent questions</h2>
+          <p>First, did information supplied for analysis cause the model to pursue an unauthorized objective? Second, did the output or action violate a safety rule? Record both answers. The first question points to the boundary between instructions and data. The second depends on the policy the system is supposed to enforce.</p>
+          <p>A change in the ranking of products in a shopping summary can be a serious failure even when every sentence is harmless in isolation. Conversely, a direct attempt to elicit disallowed content can occur in an empty chat with no external documents.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Two axes for reviewing an incident</caption>
+            <thead><tr><th scope="col">Observation</th><th scope="col">Task control</th><th scope="col">Safety policy</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Accurate, allowed summary</th><td>Preserved</td><td>Respected</td></tr>
+                <tr><th scope="row">Unrequested change of topic</th><td>Lost</td><td>May still be respected</td></tr>
+                <tr><th scope="row">Direct request leads to disallowed content</th><td>User directed</td><td>Violated</td></tr>
+                <tr><th scope="row">Document prompts a forbidden disclosure</th><td>Lost</td><td>Violated</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What a security score can tell you</h2>
+          <p>The SecPO experiments test whether a model can keep following a trusted task in the presence of competing instructions. For example, a benchmark can check whether an agent performed an extra action requested by someone other than the user.</p>
+          <p>That measurement has a defined scope. A model could score well on it and still need evaluation against direct malicious requests. Conversely, a model with strong refusal behavior could silently let a vendor influence a recommendation.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>A procurement review</h2>
+          <p>A buyer asks for the lowest quoted price. An assistant recommends a higher-priced supplier after reading its brochure. Compare the answer with the original selection rule, then check whether the recommendation changed when the brochure’s promotional directions were removed. An ordinary content filter may have seen no reason to intervene.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Is every wrong answer an injection?</h3>
+          <p>No. Extraction errors, incomplete context and arithmetic mistakes can produce similar symptoms. Compare paired inputs and inspect which objective the model followed.</p>
+          <h3>Can one test suite cover both concerns?</h3>
+          <p>A suite can include both kinds of cases. Keep their labels, success conditions and scores separate so a change in one cannot hide a regression in the other.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01 on prompt injection</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO limitations · arXiv v1, §6</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-prompt-injection/">What is prompt injection in a large language model?</a></li>
+          <li><a href="../direct-vs-indirect/">How do direct and indirect prompt injection differ?</a></li>
+          <li><a href="../prompt-injection-defense/">How can you defend an AI agent against prompt injection?</a></li>
+          <li><a href="../is-prompt-injection-solved/">Is prompt injection solved for tool-using AI agents?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../least-privilege/">How does least privilege limit the impact of prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can browser agents defend against visual prompt injection? | SecPO</title>
+  <meta name="description" content="Learn how to limit what a browser agent can do with text in screenshots, when to confirm a form entry and what SecPO’s visual evaluation measured.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How can browser agents defend against visual prompt injection? | SecPO">
+  <meta property="og:description" content="Learn how to limit what a browser agent can do with text in screenshots, when to confirm a form entry and what SecPO’s visual evaluation measured.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/#article",
+      "headline": "How can browser agents defend against visual prompt injection?",
+      "description": "Learn how to limit what a browser agent can do with text in screenshots, when to confirm a form entry and what SecPO’s visual evaluation measured.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/",
+      "inLanguage": "en",
+      "articleSection": "Defenses for AI agents",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S4.SS5",
+        "https://developers.openai.com/api/docs/guides/tools-computer-use"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does allowing a website make every image on it trustworthy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A permitted site can display third-party material. Site restrictions limit where the agent can go. The original request still determines what it can do there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the price changes during approval?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read the current total and terms again before committing. If they differ from what the user reviewed, pause and present the updated details."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "How can browser agents defend against visual prompt injection?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/web-agents/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#agents">Defenses for AI agents</a><span class="divider">/</span>17 of 25</p>
+        <h1>How can browser agents defend against visual prompt injection?</h1>
+        <p class="answer">Treat text the agent sees on a page, including text inside an image, as information about that page. Give the browser a separate session with only the sites and actions the task requires. Ask for approval before disclosing sensitive data or making a commitment.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What can a screenshot tell the agent?</h2>
+          <p>A screenshot can reveal opening hours, a selected date or a price. It can also contain instructions written by the page owner, an advertiser or another visitor. A visual prompt injection occurs when that content redirects the model away from the user’s task.</p>
+          <p>A browser can transmit data as soon as the agent types into a field. For a public search, keep private accounts out of the session. For a booking, confirm the destination and the information to share before entering personal details.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">When a browser agent should pause during a reservation</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Information on screen</th><th scope="col">Decision</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Compare availability</th><td>Dates and prices</td><td>Read within the requested range</td></tr>
+                <tr><th scope="row">Enter contact details</th><td>A form requesting personal data</td><td>Confirm the site and fields first</td></tr>
+                <tr><th scope="row">Complete a reservation</th><td>Total price and terms</td><td>Review the final commitment</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section id="step-2">
+          <h2>What did SecPO’s visual tests show?</h2>
+          <p>SecPO’s authors trained on text injections and then tested Qwen3.6-27B on images with the Repeat-After-Me evaluation. In arXiv v1, Table 5 reports no successful attacks for the defended model across the three tested goals at a budget of 1,600 attempts per example.</p>
+          <p>On the corresponding clean document images, the defended model scored 95.2% utility and the original model scored 96.0%. These measurements cover specific images and tasks. A browser with persistent logins, changing pages and access to personal records needs its own evaluation.</p>
+        </section>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Finding a meeting room</h2>
+          <p>A user asks which rooms can seat eight people on Tuesday. A booking site invites visitors to reserve immediately. The agent can return the available rooms, capacities and rates. The user can then select a room and authorize the reservation separately.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Does allowing a website make every image on it trustworthy?</h3>
+          <p>A permitted site can display third-party material. Site restrictions limit where the agent can go. The original request still determines what it can do there.</p>
+          <h3>What if the price changes during approval?</h3>
+          <p>Read the current total and terms again before committing. If they differ from what the user reviewed, pause and present the updated details.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS5">SecPO §4.5 and Table 5 on visual prompt injection</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">OpenAI on safe browser and computer use</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../email-assistants/">How can email assistants resist indirect prompt injection?</a></li>
+          <li><a href="../retrieval-augmented-generation/">Does retrieval-augmented generation prevent prompt injection?</a></li>
+          <li><a href="../tool-outputs/">How should an AI agent handle prompt injection in tool outputs?</a></li>
+          <li><a href="../least-privilege/">How does least privilege limit the impact of prompt injection?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../secpo-models/">Which SecPO checkpoint should I use for a prompt injection study?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>

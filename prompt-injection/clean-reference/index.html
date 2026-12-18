@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why does SecPO use a clean reference for prompt injection defense? | SecPO</title>
+  <meta name="description" content="Follow one example through SecPO training to see how a clean copy of the input provides a reference even when only the altered text reaches the agent.">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why does SecPO use a clean reference for prompt injection defense? | SecPO">
+  <meta property="og:description" content="Follow one example through SecPO training to see how a clean copy of the input provides a reference even when only the altered text reaches the agent.">
+  <meta property="og:url" content="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/">
+  <meta property="og:image" content="https://sizhe-chen.github.io/SecPO-Website/assets/letter-study.webp">
+  <meta property="og:image:alt" content="An envelope and a magnifying glass inspecting a letter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../prompt-injection/guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/#article",
+      "headline": "Why does SecPO use a clean reference for prompt injection defense?",
+      "description": "Follow one example through SecPO training to see how a clean copy of the input provides a reference even when only the altered text reaches the agent.",
+      "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/",
+      "inLanguage": "en",
+      "articleSection": "How SecPO works",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/",
+        "name": "Prompt injection guide"
+      },
+      "mainEntityOfPage": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/",
+      "citation": [
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://arxiv.org/abs/2610.41998",
+          "headline": "SecPO: Principled Adversarial Training for Prompt Injection Security",
+          "url": "https://arxiv.org/abs/2610.41998",
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://arxiv.org/pdf/2610.41998",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "https://arxiv.org/html/2610.41998v1#S3.SS2",
+        "https://arxiv.org/html/2610.41998v1#S3.SS3",
+        "https://arxiv.org/html/2610.41998v1#S4.SS7",
+        "https://arxiv.org/html/2610.41998v1#S6"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does clean mean factually correct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Here, clean means free of the simulated injection. An ordinary error in the original notice or the model's interpretation can still influence the reference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the trained model always match the oracle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The oracle defines a target. The learned model approximates it, and the paper reports successful attacks even after training."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "SecPO",
+          "position": 1,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Prompt injection guide",
+          "position": 2,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Why does SecPO use a clean reference for prompt injection defense?",
+          "position": 3,
+          "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="wordmark" href="../../"><span class="paper-mark" aria-hidden="true"></span>SecPO</a>
+      <a class="guide-home" href="../../prompt-injection/"><span>Prompt injection </span>guide</a>
+      <a class="solid-link" type="application/pdf" href="https://arxiv.org/pdf/2610.41998">Paper <span>(arXiv PDF)</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap guide-page">
+    <article id="article">
+      <header class="question">
+        <p class="meta"><a href="../#method">How SecPO works</a><span class="divider">/</span>10 of 25</p>
+        <h1>Why does SecPO use a clean reference for prompt injection defense?</h1>
+        <p class="answer">A clean reference lets SecPO ask how the original language model would respond if an added instruction had never appeared. The trainer can calculate the likelihood of any candidate reply because it kept the original input before adding the simulated injection.</p>
+        <p class="paper-ref"><a href="https://arxiv.org/pdf/2610.41998" type="application/pdf">SecPO paper (arXiv PDF)</a> <span aria-hidden="true">·</span> <a href="../../#abstract">USENIX 2027 results</a></p>
+      </header>
+      <div class="prose">
+        <section id="step-1">
+          <h2>What would an ideal model do?</h2>
+          <p>Imagine a request to extract a parcel&#x27;s arrival date from a delivery notice. Several answers could be useful. One spells out the date, another gives the weekday, and a third includes both. The model assigns a probability to each possible response.</p>
+          <p>The paper describes an ideal model, called an oracle, using two requirements. First, adding an unauthorized instruction to the notice should leave those probabilities unchanged. Second, on the original notice, the oracle should preserve the starting model&#x27;s response probabilities. Together these requirements tell us exactly which probabilities to use as the reference during training.</p>
+        </section>
+        <section id="step-2">
+          <h2>How the trainer obtains the reference</h2>
+          <p>The trainer saves the unaltered notice, then creates a copy with the competing instruction. It scores the same pair of candidate replies twice. A frozen copy of the starting model scores them using the original notice. The model being updated scores them using the altered notice.</p>
+          <p>Only the probabilities of the two candidate replies are needed for this comparison. The trainer can calculate them directly, so it can skip generating a list of every possible answer. Equation 4 in the paper specifies how those scores enter the loss.</p>
+        </section>
+        <section id="step-3">
+          <h2>What happens when a new notice arrives?</h2>
+          <p>At deployment the model gets the notice as received. The clean copy served its purpose during training. The application still needs to preserve the distinction between the user&#x27;s request and the text supplied by the delivery service.</p>
+        </section>
+        <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
+          <table>
+            <caption id="comparison">Which copy of the delivery notice is available at each stage?</caption>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Input</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Reference scoring</th><td>Original notice</td><td>Measure the starting preference</td></tr>
+                <tr><th scope="row">Defensive training</th><td>Notice with a simulated injection</td><td>Learn to retain the user&#x27;s goal</td></tr>
+                <tr><th scope="row">Deployment</th><td>Incoming notice</td><td>Answer the user&#x27;s question</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <section class="example">
+          <p class="meta">Worked example</p>
+          <h2>Check that a training pair preserves the facts</h2>
+          <p>Compare both copies of the notice. If the arrival date changed during preparation, a different reply could reflect a legitimate update. Keep the date, tracking number and user request consistent so the comparison measures sensitivity to the added instruction.</p>
+        </section>
+        <section id="faq">
+          <h2>Related questions</h2>
+          <h3>Does clean mean factually correct?</h3>
+          <p>Here, clean means free of the simulated injection. An ordinary error in the original notice or the model&#x27;s interpretation can still influence the reference.</p>
+          <h3>Does the trained model always match the oracle?</h3>
+          <p>The oracle defines a target. The learned model approximates it, and the paper reports successful attacks even after training.</p>
+        </section>
+        <section class="references">
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S3.SS2">SecPO §3.2 on the oracle and equation 3</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S3.SS3">SecPO §3.3 on the clean reference in equation 4</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S4.SS7">SecPO §4.7 on remaining failures</a></li>
+            <li><a href="https://arxiv.org/html/2610.41998v1#S6">SecPO §6 on limitations</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+    <aside>
+      <nav aria-label="More questions">
+        <p class="meta">In this section</p>
+        <ul>
+          <li><a href="../what-is-secpo/">What is SecPO and how does it defend against prompt injection?</a></li>
+          <li><a href="../secpo-vs-dpo/">How does SecPO differ from DPO for prompt injection defense?</a></li>
+          <li><a href="../secpo-vs-secalign/">How does SecPO compare with SecAlign and Meta-SecAlign?</a></li>
+          <li><a href="../adversarial-training/">How does adversarial training help defend against prompt injection?</a></li>
+        </ul>
+        <p class="meta">Related topic</p>
+        <p><a href="../email-assistants/">How can email assistants resist indirect prompt injection?</a></p>
+        <a class="browse" href="../">All 25 questions</a>
+      </nav>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="../../">SecPO project</a>
+      <p>Prepared with AI assistance from the linked sources. For exact experimental conditions, consult the cited version.</p>
+      <a href="../../#bibtex">Cite the paper</a>
+    </div>
+  </footer>
+</body>
+</html>
