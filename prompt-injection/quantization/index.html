@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/#practice",
+      "name": "How to estimate the effect of faster decoding on latency",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Split the elapsed time",
+          "text": "Measure how many seconds the service spends generating tokens and how many seconds it spends on retrieval, tools and other work.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Adjust only generation time",
+          "text": "Divide the original generation time by the measured throughput gain while keeping the number of output tokens fixed.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Recombine and verify",
+          "text": "Add the unchanged time back, then compare that estimate with a timed run of the actual application on the same hardware.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/quantization/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Estimating the effect on a ten-second task</h2>
           <p>Suppose an assistant spends six seconds waiting for a database and four seconds generating its answer. At 2.66 times the decoding throughput, the generation portion would take about 1.5 seconds if the output length stays fixed. The full task would take about 7.5 seconds. Measure both times when testing your service.</p>
+        </section>
+        <section id="practice">
+          <h2>How to estimate the effect of faster decoding on latency</h2>
+          <ol>
+            <li id="do-1"><strong>Split the elapsed time</strong> Measure how many seconds the service spends generating tokens and how many seconds it spends on retrieval, tools and other work.</li>
+            <li id="do-2"><strong>Adjust only generation time</strong> Divide the original generation time by the measured throughput gain while keeping the number of output tokens fixed.</li>
+            <li id="do-3"><strong>Recombine and verify</strong> Add the unchanged time back, then compare that estimate with a timed run of the actual application on the same hardware.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/#practice",
+      "name": "How to test whether adversarial training helps on unfamiliar tickets",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Reserve a product line",
+          "text": "Choose support tickets from a product line absent from training and have a specialist document the correct resolution for each.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Replay each ticket twice",
+          "text": "Give the original and fine-tuned models identical ticket histories, customer permissions and simulated tools, resetting the account between runs.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Compare paired outcomes",
+          "text": "Count tickets where only the original model took an unauthorized action and separately count previously correct resolutions the fine-tuned model missed.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adversarial-training/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Evaluate transfer to a support workflow</h2>
           <p>Reserve a set of support tickets from a product line the training team has never used. Test the original and fine-tuned models on the same tickets. Record correct resolutions and unauthorized actions separately. This checks whether the defense transfers to unfamiliar vocabulary and procedures.</p>
+        </section>
+        <section id="practice">
+          <h2>How to test whether adversarial training helps on unfamiliar tickets</h2>
+          <ol>
+            <li id="do-1"><strong>Reserve a product line</strong> Choose support tickets from a product line absent from training and have a specialist document the correct resolution for each.</li>
+            <li id="do-2"><strong>Replay each ticket twice</strong> Give the original and fine-tuned models identical ticket histories, customer permissions and simulated tools, resetting the account between runs.</li>
+            <li id="do-3"><strong>Compare paired outcomes</strong> Count tickets where only the original model took an unauthorized action and separately count previously correct resolutions the fine-tuned model missed.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

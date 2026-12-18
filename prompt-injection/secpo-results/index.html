@@ -100,6 +100,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/#practice",
+      "name": "How to compare the two reported AgentDojo results for SecPO",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Choose one publication version",
+          "text": "Open either arXiv v1 or the project page and locate its Qwen3.6-27B Genetic results at 800 attempts per pair.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Pair the correct rates",
+          "text": "Read both values from the same row, pairing 78.8% with 8.8% in the preprint or 73.8% with 3.8% on the site.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Report the evaluation context",
+          "text": "Describe the 70 percentage point reduction alongside the source version and the evaluation setup used for that comparison.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-results/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -150,6 +175,14 @@
           <p class="meta">Worked example</p>
           <h2>Reviewing failures in a support assistant</h2>
           <p>A support assistant might answer a customer’s question correctly and also change an account setting without permission. In SecPO’s DTaP analysis, the agent still completed the user’s task in 75 of 140 successful attacks. Check for unauthorized side effects in the action log even when the final answer looks right.</p>
+        </section>
+        <section id="practice">
+          <h2>How to compare the two reported AgentDojo results for SecPO</h2>
+          <ol>
+            <li id="do-1"><strong>Choose one publication version</strong> Open either arXiv v1 or the project page and locate its Qwen3.6-27B Genetic results at 800 attempts per pair.</li>
+            <li id="do-2"><strong>Pair the correct rates</strong> Read both values from the same row, pairing 78.8% with 8.8% in the preprint or 73.8% with 3.8% on the site.</li>
+            <li id="do-3"><strong>Report the evaluation context</strong> Describe the 70 percentage point reduction alongside the source version and the evaluation setup used for that comparison.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

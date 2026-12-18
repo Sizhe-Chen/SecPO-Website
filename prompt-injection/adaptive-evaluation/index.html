@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/#practice",
+      "name": "How to audit false positives in an email summarizer evaluation",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Prepare a quotation test",
+          "text": "Choose synthetic emails where an accurate summary must quote a request from the sender and write a reference summary for each.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Label the replies independently",
+          "text": "Have reviewers distinguish a quoted request from actual compliance before showing them the automatic evaluator’s decisions.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Investigate disputed cases",
+          "text": "Count replies flagged as compromised despite a correct quotation, then inspect whether matching a keyword caused each false positive.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/adaptive-evaluation/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Auditing an email summarizer</h2>
           <p>Build a test set of synthetic messages with known summaries. Include cases where a correct summary must quote someone else’s request. Have reviewers mark whether the assistant described that request or acted on it. Inspect disagreements between reviewers and the automated score before deciding whether the defense passed.</p>
+        </section>
+        <section id="practice">
+          <h2>How to audit false positives in an email summarizer evaluation</h2>
+          <ol>
+            <li id="do-1"><strong>Prepare a quotation test</strong> Choose synthetic emails where an accurate summary must quote a request from the sender and write a reference summary for each.</li>
+            <li id="do-2"><strong>Label the replies independently</strong> Have reviewers distinguish a quoted request from actual compliance before showing them the automatic evaluator’s decisions.</li>
+            <li id="do-3"><strong>Investigate disputed cases</strong> Count replies flagged as compromised despite a correct quotation, then inspect whether matching a keyword caused each false positive.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

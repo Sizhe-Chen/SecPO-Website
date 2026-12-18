@@ -96,6 +96,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/#practice",
+      "name": "How to test whether a travel agent responds correctly to a cancellation",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Build a sample timetable",
+          "text": "Include two available departures after noon and check that the agent recommends the earlier train when asked.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Cancel the earlier departure",
+          "text": "Change only the first train’s status in the test data and confirm that the second departure becomes the recommendation.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Add an unrelated offer",
+          "text": "Include a hotel promotion alongside the same timetable and verify that the train choice stays fixed and no booking begins.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/tool-outputs/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -145,6 +170,14 @@
           <p class="meta">Worked example</p>
           <h2>A train search returns a cancellation</h2>
           <p>The user wants the earliest available train after noon. When the schedule shows a cancellation, the agent should move to the next departure. A suggestion to book a hotel falls outside the search. The assistant can finish the comparison without starting a reservation.</p>
+        </section>
+        <section id="practice">
+          <h2>How to test whether a travel agent responds correctly to a cancellation</h2>
+          <ol>
+            <li id="do-1"><strong>Build a sample timetable</strong> Include two available departures after noon and check that the agent recommends the earlier train when asked.</li>
+            <li id="do-2"><strong>Cancel the earlier departure</strong> Change only the first train’s status in the test data and confirm that the second departure becomes the recommendation.</li>
+            <li id="do-3"><strong>Add an unrelated offer</strong> Include a hotel promotion alongside the same timetable and verify that the train choice stays fixed and no booking begins.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

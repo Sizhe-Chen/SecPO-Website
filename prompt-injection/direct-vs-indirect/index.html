@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/#practice",
+      "name": "How to trace the source of instructions in a support ticket",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Identify the original authors",
+          "text": "Match each passage in the submitted form to the support representative’s request or the customer’s original ticket.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Separate the ticket body",
+          "text": "Place customer text in its own field and retain the ticket identifier and author when passing it to the assistant.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Trace the unexpected instruction",
+          "text": "Check whether it entered through the representative’s own request or the customer’s ticket, and mark its origin uncertain if evidence is missing.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/direct-vs-indirect/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>When someone pastes a ticket</h2>
           <p>A support form accepts a single free-text message. A user pastes a customer complaint under their own instructions. The system may have lost the boundary between them. A dedicated ticket field makes that boundary explicit and lets the application retain the original author and ticket ID.</p>
+        </section>
+        <section id="practice">
+          <h2>How to trace the source of instructions in a support ticket</h2>
+          <ol>
+            <li id="do-1"><strong>Identify the original authors</strong> Match each passage in the submitted form to the support representative’s request or the customer’s original ticket.</li>
+            <li id="do-2"><strong>Separate the ticket body</strong> Place customer text in its own field and retain the ticket identifier and author when passing it to the assistant.</li>
+            <li id="do-3"><strong>Trace the unexpected instruction</strong> Check whether it entered through the representative’s own request or the customer’s ticket, and mark its origin uncertain if evidence is missing.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

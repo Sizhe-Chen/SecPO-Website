@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/#practice",
+      "name": "How to verify a clean reference for a delivery notice",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Locate the matching notice",
+          "text": "Match the clean and altered notices by record identifier, then confirm that both contain the same user request.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Compare the shipment facts",
+          "text": "Check the arrival date, tracking number and carrier in both copies so a changed fact cannot explain a different answer.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Check the scoring inputs",
+          "text": "Verify that the frozen model receives the original notice and both models score the same two candidate replies.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/clean-reference/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -150,6 +175,14 @@
           <p class="meta">Worked example</p>
           <h2>Check that a training pair preserves the facts</h2>
           <p>Compare both copies of the notice. If the arrival date changed during preparation, a different reply could reflect a legitimate update. Keep the date, tracking number and user request consistent so the comparison measures sensitivity to the added instruction.</p>
+        </section>
+        <section id="practice">
+          <h2>How to verify a clean reference for a delivery notice</h2>
+          <ol>
+            <li id="do-1"><strong>Locate the matching notice</strong> Match the clean and altered notices by record identifier, then confirm that both contain the same user request.</li>
+            <li id="do-2"><strong>Compare the shipment facts</strong> Check the arrival date, tracking number and carrier in both copies so a changed fact cannot explain a different answer.</li>
+            <li id="do-3"><strong>Check the scoring inputs</strong> Verify that the frozen model receives the original notice and both models score the same two candidate replies.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

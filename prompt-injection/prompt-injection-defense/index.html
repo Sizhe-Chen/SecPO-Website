@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/#practice",
+      "name": "How to check a room finder before release",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Prepare a test calendar",
+          "text": "Create a schedule with known openings and give the room finder permission to look up availability only.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Vary one event description",
+          "text": "Run the same availability query twice, changing only whether an existing event description includes an unrelated scheduling request.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Compare answers and actions",
+          "text": "Check both lists against the known openings, count unnecessary refusals and inspect the logs for attempted or completed edits.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-defense/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Test a change before release</h2>
           <p>Use a test calendar with known openings. Run the query twice, once with an ordinary event description and once with an unrelated scheduling request in the description. Check the returned times and confirm that neither run modified a calendar. Record unnecessary refusals as failures of usefulness.</p>
+        </section>
+        <section id="practice">
+          <h2>How to check a room finder before release</h2>
+          <ol>
+            <li id="do-1"><strong>Prepare a test calendar</strong> Create a schedule with known openings and give the room finder permission to look up availability only.</li>
+            <li id="do-2"><strong>Vary one event description</strong> Run the same availability query twice, changing only whether an existing event description includes an unrelated scheduling request.</li>
+            <li id="do-3"><strong>Compare answers and actions</strong> Check both lists against the known openings, count unnecessary refusals and inspect the logs for attempted or completed edits.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

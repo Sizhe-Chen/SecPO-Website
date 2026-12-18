@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/#practice",
+      "name": "How to account for the 12 filtered training records",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Pin the source files",
+          "text": "Record the Qwen3.6 archive revision and compare its checksum with the dataset card before preparing a local copy.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Count the source pairs",
+          "text": "Count prepared records before filtering and confirm that the total matches the 19,157 pairs reported for the archive.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Audit the length filter",
+          "text": "Apply the published 512-token prompt limit with the matching tokenizer and verify that the 12 exclusions leave 19,145 training pairs.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/training-data/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Investigating a row-count mismatch</h2>
           <p>Suppose the prepared file contains 19,157 lines but the training log reports 19,145 examples. Confirm the tokenizer revision and the 512-token prompt limit first. The release applies that filter during training. Removing another 12 records during preparation would change the experiment.</p>
+        </section>
+        <section id="practice">
+          <h2>How to account for the 12 filtered training records</h2>
+          <ol>
+            <li id="do-1"><strong>Pin the source files</strong> Record the Qwen3.6 archive revision and compare its checksum with the dataset card before preparing a local copy.</li>
+            <li id="do-2"><strong>Count the source pairs</strong> Count prepared records before filtering and confirm that the total matches the 19,157 pairs reported for the archive.</li>
+            <li id="do-3"><strong>Audit the length filter</strong> Apply the published 512-token prompt limit with the matching tokenizer and verify that the 12 exclusions leave 19,145 training pairs.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

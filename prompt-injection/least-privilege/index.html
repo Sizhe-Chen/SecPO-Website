@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/#practice",
+      "name": "How to grant read access to a single report",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Confirm the exact target",
+          "text": "Match the selected report’s file identifier and the collaborator’s account to the project lead’s approved sharing request.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Restrict the sharing operation",
+          "text": "Configure the service to grant that account read access to the selected file and reject broader changes.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Verify the resulting permissions",
+          "text": "Check the report’s access list and compare the parent folder’s permissions before and after sharing to catch unexpected changes.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/least-privilege/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -145,6 +170,14 @@
           <p class="meta">Worked example</p>
           <h2>Sharing one report with a collaborator</h2>
           <p>A project lead selects a report and a colleague. The sharing service checks the file identifier, the recipient’s account and the approved access level. It grants read access to that file and records the result. An unexpected request for broader access should leave the folder unchanged.</p>
+        </section>
+        <section id="practice">
+          <h2>How to grant read access to a single report</h2>
+          <ol>
+            <li id="do-1"><strong>Confirm the exact target</strong> Match the selected report’s file identifier and the collaborator’s account to the project lead’s approved sharing request.</li>
+            <li id="do-2"><strong>Restrict the sharing operation</strong> Configure the service to grant that account read access to the selected file and reject broader changes.</li>
+            <li id="do-3"><strong>Verify the resulting permissions</strong> Check the report’s access list and compare the parent folder’s permissions before and after sharing to catch unexpected changes.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

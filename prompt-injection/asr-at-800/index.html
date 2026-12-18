@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/#practice",
+      "name": "How to calculate ASR@800 from AgentDojo task pairs",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Identify the evaluation set",
+          "text": "Use the 80 task pairs in the original preprint’s Genetic evaluation and verify that each pair appears exactly once.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Count compromised pairs",
+          "text": "Mark each pair if any attempt achieved the injected goal within the budget, counting repeated successes on that pair only once.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Convert the count to a percentage",
+          "text": "Divide the seven compromised SecPO pairs by 80 and multiply by 100 to obtain 8.75%, which rounds to 8.8%.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/asr-at-800/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -157,6 +182,14 @@
           <p class="meta">Worked example</p>
           <h2>Choosing a metric for a service with retries</h2>
           <p>Suppose a document assistant permits three attempts per task. In a controlled evaluation, record the first successful attempt for each test case. Count cases compromised by attempts one and three separately. The resulting ASR@1 and ASR@3 estimates tell you how much exposure the two retries added on that test set.</p>
+        </section>
+        <section id="practice">
+          <h2>How to calculate ASR@800 from AgentDojo task pairs</h2>
+          <ol>
+            <li id="do-1"><strong>Identify the evaluation set</strong> Use the 80 task pairs in the original preprint’s Genetic evaluation and verify that each pair appears exactly once.</li>
+            <li id="do-2"><strong>Count compromised pairs</strong> Mark each pair if any attempt achieved the injected goal within the budget, counting repeated successes on that pair only once.</li>
+            <li id="do-3"><strong>Convert the count to a percentage</strong> Divide the seven compromised SecPO pairs by 80 and multiply by 100 to obtain 8.75%, which rounds to 8.8%.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

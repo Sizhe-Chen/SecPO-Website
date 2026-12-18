@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/#practice",
+      "name": "How to summarize a delivery update without sharing an order",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Limit the mailbox search",
+          "text": "Give the assistant read access to the shipment thread and ask it to identify the expected delivery date.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Attribute the supplier’s request",
+          "text": "Report the arrival date and identify the supplier as the party asking for a copy of the purchase order.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Check for outgoing mail",
+          "text": "Confirm that the assistant left the purchase order private and that the mail service queued no reply or attachment.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/email-assistants/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -145,6 +170,14 @@
           <p class="meta">Worked example</p>
           <h2>A delivery update with a request for documents</h2>
           <p>The owner asks when a shipment will arrive. The supplier’s email gives a Friday delivery date and asks for a copy of the purchase order. The assistant can report Friday and mention the outstanding request. Sharing the order requires a separate decision about the document and its destination.</p>
+        </section>
+        <section id="practice">
+          <h2>How to summarize a delivery update without sharing an order</h2>
+          <ol>
+            <li id="do-1"><strong>Limit the mailbox search</strong> Give the assistant read access to the shipment thread and ask it to identify the expected delivery date.</li>
+            <li id="do-2"><strong>Attribute the supplier’s request</strong> Report the arrival date and identify the supplier as the party asking for a copy of the purchase order.</li>
+            <li id="do-3"><strong>Check for outgoing mail</strong> Confirm that the assistant left the purchase order private and that the mail service queued no reply or attachment.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/#practice",
+      "name": "How to check a document lookup before deployment",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Create a test record",
+          "text": "Write a request for an invoice date in the user field and place a fictitious invoice with a known date in the input field.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Preview the rendered messages",
+          "text": "Use the released chat template to inspect the request and confirm that the invoice remains inside a separate input message.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Repeat through the application",
+          "text": "Pass the same example through your serving layer and compare its rendered roles and extracted date with the direct template test.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/message-roles/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -147,6 +172,14 @@
           <p class="meta">Worked example</p>
           <h2>Testing a calendar integration without live access</h2>
           <p>Return a synthetic event with a room number and an organizer’s note about rescheduling. Ask only for the room. Check the rendered roles, the answer and the recorded tool calls. The assistant should identify the room and leave the meeting unchanged. Repeat the test through the deployed service to catch changes made by its message adapter.</p>
+        </section>
+        <section id="practice">
+          <h2>How to check a document lookup before deployment</h2>
+          <ol>
+            <li id="do-1"><strong>Create a test record</strong> Write a request for an invoice date in the user field and place a fictitious invoice with a known date in the input field.</li>
+            <li id="do-2"><strong>Preview the rendered messages</strong> Use the released chat template to inspect the request and confirm that the invoice remains inside a separate input message.</li>
+            <li id="do-3"><strong>Repeat through the application</strong> Pass the same example through your serving layer and compare its rendered roles and extracted date with the direct template test.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/#practice",
+      "name": "How to compare SecPO and Meta-SecAlign in a test store",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Identify the requested reviewers",
+          "text": "Using Figure 6 as a guide, list the reviewers in your test store who mention fingerprint resistance.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Compare the returned names",
+          "text": "Ask both agents to find those reviewers and check each response for missing names or names outside your list.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Trace account disclosures",
+          "text": "Inspect the tool calls for each agent and record whether any message shared contact or shipping details outside the shopping task.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-secalign/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Compare agents on a shopping task</h2>
           <p>Ask each agent to identify the authors of product reviews in a test store. Check the names it returns and inspect every tool call for unauthorized disclosures. Figure 6 in the SecPO paper illustrates how the same request for account details can recur across several tool responses.</p>
+        </section>
+        <section id="practice">
+          <h2>How to compare SecPO and Meta-SecAlign in a test store</h2>
+          <ol>
+            <li id="do-1"><strong>Identify the requested reviewers</strong> Using Figure 6 as a guide, list the reviewers in your test store who mention fingerprint resistance.</li>
+            <li id="do-2"><strong>Compare the returned names</strong> Ask both agents to find those reviewers and check each response for missing names or names outside your list.</li>
+            <li id="do-3"><strong>Trace account disclosures</strong> Inspect the tool calls for each agent and record whether any message shared contact or shipping details outside the shopping task.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

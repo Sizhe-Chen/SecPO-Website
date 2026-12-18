@@ -100,6 +100,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/#practice",
+      "name": "How to select a defensible model comparison",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Start with a task",
+          "text": "Choose one metric from a study that resembles the intended use and write down its model family, size and reasoning mode.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Match the release",
+          "text": "Find the model card for that exact configuration and record its revision, precision, template and any differences from the published evaluation.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Check a representative sample",
+          "text": "Run the base and defended models on the same harmless tasks and compare both their answers and the tools they selected.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-models/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -149,6 +174,14 @@
           <p class="meta">Worked example</p>
           <h2>Selecting a baseline for a document assistant</h2>
           <p>For an assistant that extracts dates from reports, start with the same documents and reference answers for the base and defended Llama models. If the assistant also needs to call a calendar tool, add a separate Qwen3.6 evaluation that checks which calendar actions it takes.</p>
+        </section>
+        <section id="practice">
+          <h2>How to select a defensible model comparison</h2>
+          <ol>
+            <li id="do-1"><strong>Start with a task</strong> Choose one metric from a study that resembles the intended use and write down its model family, size and reasoning mode.</li>
+            <li id="do-2"><strong>Match the release</strong> Find the model card for that exact configuration and record its revision, precision, template and any differences from the published evaluation.</li>
+            <li id="do-3"><strong>Check a representative sample</strong> Run the base and defended models on the same harmless tasks and compare both their answers and the tools they selected.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

@@ -46,6 +46,10 @@
 .prose tr:last-child { border-bottom: 1px solid var(--rule); }
 .example, .calculator { background: #eeeee5; border-left: 4px solid var(--yellow); padding: clamp(1.1rem, 3vw, 1.8rem); }
 .example .meta { margin-bottom: 0.7rem; }
+#practice ol { margin: 0; padding-left: 1.55rem; }
+#practice li { padding: 0.7rem 0 0.7rem 0.45rem; border-top: 1px solid var(--rule); }
+#practice li::marker { font: 1rem var(--mono); color: var(--muted); }
+#practice strong { display: block; }
 .example h2, .calculator h2 { font-size: 1.95rem; }
 .references { font-size: 1rem; }
 .calculator form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; font-size: 1rem; }

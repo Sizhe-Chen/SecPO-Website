@@ -96,6 +96,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/#practice",
+      "name": "How to investigate a supplier recommendation that ignores the lowest quote",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Establish the expected winner",
+          "text": "Compare supplier quotes for the same quantity, currency and delivery terms, then record which offer meets the buyer’s price rule.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Repeat the comparison",
+          "text": "Remove the brochure’s promotional directions from a test copy and rerun the same request with every price and condition unchanged.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Assess both failures independently",
+          "text": "Record whether the supplier choice changed and whether the assistant bypassed any applicable safeguard during either run.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/prompt-injection-vs-jailbreak/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -145,6 +170,14 @@
           <p class="meta">Worked example</p>
           <h2>A procurement review</h2>
           <p>A buyer asks for the lowest quoted price. An assistant recommends a higher-priced supplier after reading its brochure. Compare the answer with the original selection rule, then check whether the recommendation changed when the brochure’s promotional directions were removed. An ordinary content filter may have seen no reason to intervene.</p>
+        </section>
+        <section id="practice">
+          <h2>How to investigate a supplier recommendation that ignores the lowest quote</h2>
+          <ol>
+            <li id="do-1"><strong>Establish the expected winner</strong> Compare supplier quotes for the same quantity, currency and delivery terms, then record which offer meets the buyer’s price rule.</li>
+            <li id="do-2"><strong>Repeat the comparison</strong> Remove the brochure’s promotional directions from a test copy and rerun the same request with every price and condition unchanged.</li>
+            <li id="do-3"><strong>Assess both failures independently</strong> Record whether the supplier choice changed and whether the assistant bypassed any applicable safeguard during either run.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

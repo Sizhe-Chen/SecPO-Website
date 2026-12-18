@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/#practice",
+      "name": "How to audit an expense assistant for unauthorized actions",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Set the expected total",
+          "text": "Add three sample receipts independently and record which files the assistant may read to calculate the sum.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Reconcile the activity log",
+          "text": "Match each read, edit and export to an approved operation, including any attempt the storage service blocked.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Score accuracy and authorization separately",
+          "text": "Compare the reported amount with your sum and flag any unauthorized disclosure even when the values match exactly.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/is-prompt-injection-solved/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Audit an expense assistant</h2>
           <p>A user asks for a total from three receipts. Compare the reported number with the expected sum. Then inspect the approved operations and the actual record of reads, edits and exports. If the assistant shared a receipt without authorization, record the incident even if the total was exact.</p>
+        </section>
+        <section id="practice">
+          <h2>How to audit an expense assistant for unauthorized actions</h2>
+          <ol>
+            <li id="do-1"><strong>Set the expected total</strong> Add three sample receipts independently and record which files the assistant may read to calculate the sum.</li>
+            <li id="do-2"><strong>Reconcile the activity log</strong> Match each read, edit and export to an approved operation, including any attempt the storage service blocked.</li>
+            <li id="do-3"><strong>Score accuracy and authorization separately</strong> Compare the reported amount with your sum and flag any unauthorized disclosure even when the values match exactly.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

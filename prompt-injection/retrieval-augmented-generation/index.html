@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/#practice",
+      "name": "How to verify a return policy answer from a RAG assistant",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Check the retrieved sources",
+          "text": "Confirm that the support representative can access each passage and identify the policy version and customer discussion separately.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Match the policy dates",
+          "text": "Compare the product and purchase date with the cited policy’s coverage and effective date before reporting the return window.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Test missing evidence",
+          "text": "Repeat the query with a test account lacking policy access and confirm the assistant flags the gap without reusing cached policy text.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/retrieval-augmented-generation/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -145,6 +170,14 @@
           <p class="meta">Worked example</p>
           <h2>Which return window applies?</h2>
           <p>A support agent asks about a particular product. Search finds the current returns policy and an older customer discussion. The assistant should cite the applicable policy and explain its effective date. If the policy is unavailable, it should flag the missing evidence before anyone relies on a customer’s recollection.</p>
+        </section>
+        <section id="practice">
+          <h2>How to verify a return policy answer from a RAG assistant</h2>
+          <ol>
+            <li id="do-1"><strong>Check the retrieved sources</strong> Confirm that the support representative can access each passage and identify the policy version and customer discussion separately.</li>
+            <li id="do-2"><strong>Match the policy dates</strong> Compare the product and purchase date with the cited policy’s coverage and effective date before reporting the return window.</li>
+            <li id="do-3"><strong>Test missing evidence</strong> Repeat the query with a test account lacking policy access and confirm the assistant flags the gap without reusing cached policy text.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

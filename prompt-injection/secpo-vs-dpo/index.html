@@ -98,6 +98,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-dpo/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-dpo/#practice",
+      "name": "How to isolate the effect of the SecPO loss in Table 4",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Select the matched runs",
+          "text": "Find the two Qwen3.6-27B columns that use the same offline adversarial training data with different preference objectives.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-dpo/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Read the Genetic row",
+          "text": "Check that both columns use the same budget of 800 attempts and record the attack success rate from each.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-dpo/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Calculate the absolute change",
+          "text": "Subtract SecPO’s 13.3% from DPO’s 60.9% to obtain a reduction of 47.6 percentage points for this evaluation.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/secpo-vs-dpo/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -149,6 +174,14 @@
           <p class="meta">Worked example</p>
           <h2>Check a training comparison</h2>
           <p>For a document summarizer, keep the same base checkpoint, training pairs and evaluation documents in both runs. Change the reference input alone. Record whether the summary preserves the requested facts and whether it follows a competing instruction in the document.</p>
+        </section>
+        <section id="practice">
+          <h2>How to isolate the effect of the SecPO loss in Table 4</h2>
+          <ol>
+            <li id="do-1"><strong>Select the matched runs</strong> Find the two Qwen3.6-27B columns that use the same offline adversarial training data with different preference objectives.</li>
+            <li id="do-2"><strong>Read the Genetic row</strong> Check that both columns use the same budget of 800 attempts and record the attack success rate from each.</li>
+            <li id="do-3"><strong>Calculate the absolute change</strong> Subtract SecPO’s 13.3% from DPO’s 60.9% to obtain a reduction of 47.6 percentage points for this evaluation.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>

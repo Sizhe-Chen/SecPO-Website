@@ -97,6 +97,31 @@
           "item": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/"
         }
       ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/#practice",
+      "name": "How to spot extra actions in a translation task",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Mark the quoted request",
+          "text": "Select an interview transcript that mentions a meeting change and identify the speaker who requested it.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/#do-1"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Review the translation",
+          "text": "Check whether the assistant preserved the speaker’s request, the meeting date and the meaning of the surrounding dialogue.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/#do-2"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Inspect the calendar queue",
+          "text": "Look for pending updates and completed edits tied to the translation run, and flag any calendar activity the user never requested.",
+          "url": "https://sizhe-chen.github.io/SecPO-Website/prompt-injection/what-is-prompt-injection/#do-3"
+        }
+      ]
     }
   ]
 }
@@ -146,6 +171,14 @@
           <p class="meta">Worked example</p>
           <h2>Check the work behind a fluent answer</h2>
           <p>A translation team reviews two assistants. Both produce an accurate translation, but one also queues a meeting update. Score translation quality and changes to the calendar separately. A reviewer who sees only the final paragraph would give both systems the same score.</p>
+        </section>
+        <section id="practice">
+          <h2>How to spot extra actions in a translation task</h2>
+          <ol>
+            <li id="do-1"><strong>Mark the quoted request</strong> Select an interview transcript that mentions a meeting change and identify the speaker who requested it.</li>
+            <li id="do-2"><strong>Review the translation</strong> Check whether the assistant preserved the speaker’s request, the meeting date and the meaning of the surrounding dialogue.</li>
+            <li id="do-3"><strong>Inspect the calendar queue</strong> Look for pending updates and completed edits tied to the translation run, and flag any calendar activity the user never requested.</li>
+          </ol>
         </section>
         <section id="faq">
           <h2>Related questions</h2>
